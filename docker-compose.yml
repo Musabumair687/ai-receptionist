@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      APP_NAME: "${APP_NAME:-AI Receptionist}"
+      APP_ENV: "${APP_ENV:-development}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-[\"http://localhost:${FRONTEND_PORT:-3000}\"]}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      AUTH_BROWSER_ORIGIN: "${AUTH_BROWSER_ORIGIN:-http://localhost:${FRONTEND_PORT:-3000}}"
+      DATABASE_URL: "${DATABASE_URL:-}"
+      AUTH_SIGNING_KEY: "${AUTH_SIGNING_KEY:-}"
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        API_INTERNAL_URL: "${API_INTERNAL_URL:-http://backend:8000}"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"

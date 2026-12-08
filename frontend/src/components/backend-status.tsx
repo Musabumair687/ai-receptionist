@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { getBackendHealth } from "@/lib/api";
 
 const messages = {
@@ -39,14 +40,14 @@ export function BackendStatus() {
         <h2 id="backend-heading" className="font-semibold">Backend connection</h2>
         <p className="mt-2 text-sm text-slate-600" role="status">{messages[status]}</p>
       </div>
-      <button
+      <Button
         type="button"
         onClick={checkAgain}
         disabled={status === "checking"}
-        className="rounded-lg bg-teal-800 px-4 py-2.5 text-sm font-semibold text-white enabled:hover:bg-teal-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800 disabled:opacity-60"
+        className="h-auto bg-teal-800 px-4 py-2.5 font-semibold text-white hover:bg-teal-950 focus-visible:ring-teal-800"
       >
         Check again
-      </button>
+      </Button>
     </section>
   );
 }

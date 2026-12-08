@@ -1,6 +1,8 @@
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlsplit
 
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,3 +17,23 @@ class Settings(BaseSettings):
     app_env: Literal["development", "test", "production"] = "development"
     allowed_origins: list[str] = ["http://localhost:3000"]
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
+    database_url: SecretStr | None = None
+    auth_signing_key: SecretStr | None = None
+    auth_browser_origin: str = "http://localhost:3000"
+
+    @model_validator(mode="after")
+    def validate_auth_settings(self):
+        origin = urlsplit(self.auth_browser_origin)
+        loopback = origin.hostname in {"localhost", "127.0.0.1", "::1"}
+        if (
+            not origin.hostname or origin.username is not None or origin.password is not None
+            or origin.path or origin.query or origin.fragment
+            or not (
+                origin.scheme == "https"
+                or (origin.scheme == "http" and loopback and self.app_env != "production")
+            )
+        ):
+            raise ValueError("AUTH_BROWSER_ORIGIN must be an HTTPS origin or a development loopback origin")
+        if self.auth_signing_key and len(self.auth_signing_key.get_secret_value().encode("utf-8")) < 32:
+            raise ValueError("AUTH_SIGNING_KEY must contain at least 32 bytes")
+        return self
