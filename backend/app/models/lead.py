@@ -38,7 +38,10 @@ class Lead(Base):
         ),
         CheckConstraint("source ~ '[^[:space:]]'", name="source_nonblank"),
         CheckConstraint("summary ~ '[^[:space:]]'", name="summary_nonblank"),
-        CheckConstraint("status IN ('new', 'qualified', 'converted', 'closed')", name="status_allowed"),
+        CheckConstraint(
+            "status IN ('new', 'contacted', 'qualified', 'converted', 'lost', 'closed')",
+            name="status_allowed",
+        ),
         Index("ix_leads_contact_history", "contact_id", text("created_at DESC"), "id"),
         Index(
             "ix_leads_conversation_contact", conversation_id, contact_id,

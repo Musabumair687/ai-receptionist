@@ -1,0 +1,595 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not real policy, legal, medical or financial advice.",
+  "record_type": "policies",
+  "version": "1.0.0",
+  "last_updated": "2026-12-09",
+  "policies": [
+    {
+      "policy_id": "POL-001",
+      "policy_name": "Booking Procedure",
+      "file": "policies/POL-001_booking_procedure.md",
+      "version": "1.1",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "Book online, by phone or by email, or ask the AI receptionist to pass on a booking request. Your slot is confirmed once any deposit is paid and you receive a confirmation. Clients must be 18 or over.",
+      "full_policy_text": "1. Appointments can be requested through the website booking page, by telephone during opening hours, by email, or through the website chat. The AI receptionist can take a booking request and pass it to reception, but a booking is only confirmed when the clinic sends a written confirmation by email or SMS.\n\n2. Where a service requires a deposit (see POL-003), the clinic sends a secure payment link. The requested slot is held for 24 hours from the time the link is sent. If the deposit has not been paid by then, the slot is released and the booking request lapses.\n\n3. Online booking is available for consultations (SVC-001, SVC-002) and for treatments that do not require a prior consultation. Treatments that require a consultation are booked once the consultation has taken place, with the exception of course purchases, which the clinic arranges directly.\n\n4. All clients must be 18 or over. The clinic may ask for photographic ID at any appointment. Anyone who cannot show they are 18 or over will not be treated, and the late cancellation rules in POL-004 apply.\n\n5. Before a first treatment, clients complete a health and skin questionnaire. The practitioner may decide not to go ahead with a treatment after reviewing it (see POL-008 for the deposit outcome).\n\n6. Courses (SVC-009 and SVC-012) are purchased with the first session booked at the same time.\n\n7. Appointments are by booking only. The clinic does not offer a walk-in service.",
+      "clauses": [
+        "Appointments can be requested through the website booking page, by telephone during opening hours, by email, or through the website chat. The AI receptionist can take a booking request and pass it to reception, but a booking is only confirmed when the clinic sends a written confirmation by email or SMS.",
+        "Where a service requires a deposit (see POL-003), the clinic sends a secure payment link. The requested slot is held for 24 hours from the time the link is sent. If the deposit has not been paid by then, the slot is released and the booking request lapses.",
+        "Online booking is available for consultations (SVC-001, SVC-002) and for treatments that do not require a prior consultation. Treatments that require a consultation are booked once the consultation has taken place, with the exception of course purchases, which the clinic arranges directly.",
+        "All clients must be 18 or over. The clinic may ask for photographic ID at any appointment. Anyone who cannot show they are 18 or over will not be treated, and the late cancellation rules in POL-004 apply.",
+        "Before a first treatment, clients complete a health and skin questionnaire. The practitioner may decide not to go ahead with a treatment after reviewing it (see POL-008 for the deposit outcome).",
+        "Courses (SVC-009 and SVC-012) are purchased with the first session booked at the same time.",
+        "Appointments are by booking only. The clinic does not offer a walk-in service."
+      ],
+      "conditions": [
+        "Clients must be 18 or over.",
+        "Slot held for 24 hours pending deposit.",
+        "Booking confirmed only by written confirmation from the clinic."
+      ],
+      "exceptions": [
+        "Treatments that require a consultation cannot be booked as a first appointment.",
+        "Service SVC-008 is not currently bookable (see services.json); a waiting list is available through reception."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-011"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-002",
+      "policy_name": "Consultation Booking",
+      "file": "policies/POL-002_consultation_booking.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "Some treatments need a consultation first. The £25 skin consultation or £30 injectables consultation is credited once against a qualifying treatment booked within 14 days.",
+      "full_policy_text": "1. The Skin Consultation (SVC-001, £25, 30 minutes) is required before a first Light Chemical Peel, Targeted Advanced Peel, peel course, or any microneedling treatment (SVC-007, SVC-008, SVC-009, SVC-010, SVC-011, SVC-012).\n\n2. The Injectables Consultation (SVC-002, £30, 30 minutes) is required before any injectable treatment (SVC-014, SVC-015, SVC-016). Injectable treatments are not normally carried out at the first consultation visit.\n\n3. Consultations take place in the clinic only. Video and telephone consultations are not offered.\n\n4. No deposit is taken for consultations. The consultation fee is paid at the appointment.\n\n5. The consultation fee is credited once against a qualifying treatment, provided the treatment is booked within 14 days of the consultation date and the treatment appointment takes place within 8 weeks of the consultation date. SVC-001 credit applies only to non-injectable treatments; SVC-002 credit applies only to injectable treatments (SVC-014, SVC-015, SVC-016). The credit has no cash value, is not transferable, and is not refundable.\n\n6. The consultation credit is a payment credit, not a discount. It can be used together with an active promotion (see POL-010).\n\n7. A consultation is an assessment. It does not guarantee that a treatment will be offered. The practitioner may recommend a different treatment, delay treatment, or decline to treat.\n\n8. A Treatment Review (SVC-003) is complimentary within 4 weeks of a treatment at Aurelia. After 4 weeks, please contact reception.",
+      "clauses": [
+        "The Skin Consultation (SVC-001, £25, 30 minutes) is required before a first Light Chemical Peel, Targeted Advanced Peel, peel course, or any microneedling treatment (SVC-007, SVC-008, SVC-009, SVC-010, SVC-011, SVC-012).",
+        "The Injectables Consultation (SVC-002, £30, 30 minutes) is required before any injectable treatment (SVC-014, SVC-015, SVC-016). Injectable treatments are not normally carried out at the first consultation visit.",
+        "Consultations take place in the clinic only. Video and telephone consultations are not offered.",
+        "No deposit is taken for consultations. The consultation fee is paid at the appointment.",
+        "The consultation fee is credited once against a qualifying treatment, provided the treatment is booked within 14 days of the consultation date and the treatment appointment takes place within 8 weeks of the consultation date. SVC-001 credit applies only to non-injectable treatments; SVC-002 credit applies only to injectable treatments (SVC-014, SVC-015, SVC-016). The credit has no cash value, is not transferable, and is not refundable.",
+        "The consultation credit is a payment credit, not a discount. It can be used together with an active promotion (see POL-010).",
+        "A consultation is an assessment. It does not guarantee that a treatment will be offered. The practitioner may recommend a different treatment, delay treatment, or decline to treat.",
+        "A Treatment Review (SVC-003) is complimentary within 4 weeks of a treatment at Aurelia. After 4 weeks, please contact reception."
+      ],
+      "conditions": [
+        "Credit applies once, per consultation.",
+        "14 days to book; treatment within 8 weeks of the consultation.",
+        "Fee is paid at the appointment, no deposit."
+      ],
+      "exceptions": [
+        "If a practitioner declines to treat, the consultation fee remains payable as the consultation has taken place.",
+        "Returning clients who have previously had the same peel or microneedling treatment at Aurelia should ask reception whether a new consultation is needed; this is decided by a practitioner, not by the AI receptionist."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-010"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-003",
+      "policy_name": "Deposit Policy",
+      "file": "policies/POL-003_deposit_policy.md",
+      "version": "1.2",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-09-01",
+      "customer_summary": "Treatments priced £50 or more need a deposit (£20, £40 or £50, depending on price) to secure your slot. It comes off your final bill. Consultations, reviews and LED services need no deposit.",
+      "full_policy_text": "1. A deposit is required for services with a listed price of £50 or more. The deposit amount is set by the price band of the service's listed price (for 'from' prices, the 'from' amount): £0 to £49.99 - no deposit; £50 to £149.99 - £20; £150 to £299.99 - £40; £300 and above - £50.\n\n2. The deposit is based on the standard listed price, not a promotional price.\n\n3. Courses (SVC-009 and SVC-012) take a single deposit for the whole course: £40 for SVC-009 (£189) and £50 for SVC-012 (£420).\n\n4. Deposits are paid by card only, through a secure payment link sent by the clinic. The slot is held for 24 hours (see POL-001).\n\n5. The deposit is deducted from the final price of the treatment on the day. It is not an additional charge.\n\n6. A deposit paid for an appointment can be transferred to a new date if the appointment is rescheduled with at least 48 hours' notice (see POL-005).\n\n7. If the appointment is cancelled with at least 48 hours' notice, the deposit is refunded to the original card, or transferred, at the client's choice (see POL-004). If cancelled with less than 48 hours' notice, or the client does not attend, the deposit is retained (see POL-004 and POL-007).\n\n8. If the practitioner decides not to carry out a treatment for clinical reasons, or the clinic cancels the appointment, the deposit is refunded in full or transferred, at the client's choice.\n\n9. If the final quote for a 'from'-priced injectable treatment falls in a different price band, the deposit already paid is not changed.",
+      "clauses": [
+        "A deposit is required for services with a listed price of £50 or more. The deposit amount is set by the price band of the service's listed price (for 'from' prices, the 'from' amount): £0 to £49.99 - no deposit; £50 to £149.99 - £20; £150 to £299.99 - £40; £300 and above - £50.",
+        "The deposit is based on the standard listed price, not a promotional price.",
+        "Courses (SVC-009 and SVC-012) take a single deposit for the whole course: £40 for SVC-009 (£189) and £50 for SVC-012 (£420).",
+        "Deposits are paid by card only, through a secure payment link sent by the clinic. The slot is held for 24 hours (see POL-001).",
+        "The deposit is deducted from the final price of the treatment on the day. It is not an additional charge.",
+        "A deposit paid for an appointment can be transferred to a new date if the appointment is rescheduled with at least 48 hours' notice (see POL-005).",
+        "If the appointment is cancelled with at least 48 hours' notice, the deposit is refunded to the original card, or transferred, at the client's choice (see POL-004). If cancelled with less than 48 hours' notice, or the client does not attend, the deposit is retained (see POL-004 and POL-007).",
+        "If the practitioner decides not to carry out a treatment for clinical reasons, or the clinic cancels the appointment, the deposit is refunded in full or transferred, at the client's choice.",
+        "If the final quote for a 'from'-priced injectable treatment falls in a different price band, the deposit already paid is not changed."
+      ],
+      "conditions": [
+        "Deposit amount depends on the standard listed price band.",
+        "Deposit is deducted from the final bill.",
+        "Card payment only."
+      ],
+      "exceptions": [
+        "Full refund or transfer where the clinic cancels or the practitioner declines to treat for clinical reasons.",
+        "No deposit is required for SVC-001, SVC-002, SVC-003, SVC-017 or SVC-018."
+      ],
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-004",
+        "POL-005",
+        "POL-007",
+        "POL-008",
+        "POL-009"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-004",
+      "policy_name": "Cancellation Policy",
+      "file": "policies/POL-004_cancellation_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "Cancel with at least 48 hours' notice and your deposit is refunded or transferred. Less than 48 hours' notice and the deposit is kept.",
+      "full_policy_text": "1. To cancel, contact the clinic by telephone, email, website or website chat. A cancellation counts from the time it is received on any of these channels, not from the time it is read by staff.\n\n2. Cancellation with at least 48 hours' notice before the appointment start time: the deposit is refunded to the original card within 5 to 10 working days, or transferred to a future booking, at the client's choice. No charge is made.\n\n3. Cancellation with less than 48 hours' notice: the deposit is retained by the clinic. Services with no deposit carry no charge for a first late cancellation, but see POL-007 about future prepayment.\n\n4. Course sessions (SVC-009, SVC-012): a later session cancelled with less than 48 hours' notice, or missed, counts as a used session. Cancelling an entire course is covered by POL-008.\n\n5. If the clinic cancels or has to change an appointment, the client may rebook without penalty or receive a full refund of any deposit.\n\n6. Illness or emergencies: the clinic does not guarantee any exception for illness or emergencies. Requests are reviewed individually by the Clinic Manager. The AI receptionist must not promise an exception; it should pass the request to a human.\n\n7. Public transport delays, parking difficulties and change of mind are not grounds for an exception.",
+      "clauses": [
+        "To cancel, contact the clinic by telephone, email, website or website chat. A cancellation counts from the time it is received on any of these channels, not from the time it is read by staff.",
+        "Cancellation with at least 48 hours' notice before the appointment start time: the deposit is refunded to the original card within 5 to 10 working days, or transferred to a future booking, at the client's choice. No charge is made.",
+        "Cancellation with less than 48 hours' notice: the deposit is retained by the clinic. Services with no deposit carry no charge for a first late cancellation, but see POL-007 about future prepayment.",
+        "Course sessions (SVC-009, SVC-012): a later session cancelled with less than 48 hours' notice, or missed, counts as a used session. Cancelling an entire course is covered by POL-008.",
+        "If the clinic cancels or has to change an appointment, the client may rebook without penalty or receive a full refund of any deposit.",
+        "Illness or emergencies: the clinic does not guarantee any exception for illness or emergencies. Requests are reviewed individually by the Clinic Manager. The AI receptionist must not promise an exception; it should pass the request to a human.",
+        "Public transport delays, parking difficulties and change of mind are not grounds for an exception."
+      ],
+      "conditions": [
+        "48 hours measured to appointment start time.",
+        "Deposit refunded to original card or transferred if notice is 48+ hours."
+      ],
+      "exceptions": [
+        "Clinic-initiated cancellations are fully refunded.",
+        "Any other exception is decided by the Clinic Manager, case by case."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-003",
+        "POL-005",
+        "POL-007",
+        "POL-008"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-005",
+      "policy_name": "Rescheduling Policy",
+      "file": "policies/POL-005_rescheduling_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "You can move an appointment up to twice for free if you give 48 hours' notice. Your deposit moves with it. Less than 48 hours counts as a late cancellation.",
+      "full_policy_text": "1. A booking can be rescheduled up to 2 times free of charge, provided each request is received at least 48 hours before the current appointment start time.\n\n2. The deposit is transferred to the new appointment. No new deposit is required.\n\n3. A third or later request to reschedule the same booking is treated as a cancellation (see POL-004) and a new booking, which requires a new deposit.\n\n4. A reschedule request received with less than 48 hours' notice is treated as a late cancellation: the deposit is retained, and a new deposit is required for the new booking.\n\n5. New dates depend on availability. Injectable services (SVC-002, SVC-014, SVC-015, SVC-016) are only available on Tuesdays, Thursdays and Saturdays. Microneedling (SVC-010, SVC-011, SVC-012) is only available Tuesday to Friday.\n\n6. If the clinic needs to move an appointment, it does not count as a client reschedule.",
+      "clauses": [
+        "A booking can be rescheduled up to 2 times free of charge, provided each request is received at least 48 hours before the current appointment start time.",
+        "The deposit is transferred to the new appointment. No new deposit is required.",
+        "A third or later request to reschedule the same booking is treated as a cancellation (see POL-004) and a new booking, which requires a new deposit.",
+        "A reschedule request received with less than 48 hours' notice is treated as a late cancellation: the deposit is retained, and a new deposit is required for the new booking.",
+        "New dates depend on availability. Injectable services (SVC-002, SVC-014, SVC-015, SVC-016) are only available on Tuesdays, Thursdays and Saturdays. Microneedling (SVC-010, SVC-011, SVC-012) is only available Tuesday to Friday.",
+        "If the clinic needs to move an appointment, it does not count as a client reschedule."
+      ],
+      "conditions": [
+        "Maximum 2 free reschedules per booking.",
+        "48 hours' notice required for each."
+      ],
+      "exceptions": [
+        "Clinic-initiated changes are not counted.",
+        "Exceptions for illness or emergencies are decided by the Clinic Manager, not the AI receptionist."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-003",
+        "POL-004",
+        "POL-007"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-006",
+      "policy_name": "Late Arrival Policy",
+      "file": "policies/POL-006_late_arrival_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "There is a 15-minute grace period. If you are later than that, the practitioner decides whether your treatment can go ahead; if it can't, it is treated as a late cancellation.",
+      "full_policy_text": "1. Please arrive a few minutes before your appointment. If you are running late, call the clinic as soon as possible.\n\n2. Arriving up to 15 minutes late: the treatment may be shortened so that it finishes on time for the next client. The price does not change.\n\n3. Arriving more than 15 minutes late: the practitioner will decide whether the treatment can go ahead safely and within the booked time. If it cannot, the appointment is treated as a late cancellation: the deposit is retained and a new booking and deposit are required.\n\n4. If the clinic is running late by more than 15 minutes, the client may choose to wait, be offered a shortened treatment at no change in price, or reschedule without penalty.\n\n5. A late arrival for a consultation may result in a shorter consultation or rescheduling.",
+      "clauses": [
+        "Please arrive a few minutes before your appointment. If you are running late, call the clinic as soon as possible.",
+        "Arriving up to 15 minutes late: the treatment may be shortened so that it finishes on time for the next client. The price does not change.",
+        "Arriving more than 15 minutes late: the practitioner will decide whether the treatment can go ahead safely and within the booked time. If it cannot, the appointment is treated as a late cancellation: the deposit is retained and a new booking and deposit are required.",
+        "If the clinic is running late by more than 15 minutes, the client may choose to wait, be offered a shortened treatment at no change in price, or reschedule without penalty.",
+        "A late arrival for a consultation may result in a shorter consultation or rescheduling."
+      ],
+      "conditions": [
+        "15-minute grace period."
+      ],
+      "exceptions": [
+        "Clinic delay: client may reschedule free of charge."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-004",
+        "POL-005",
+        "POL-007"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-007",
+      "policy_name": "No-Show Policy",
+      "file": "policies/POL-007_no_show_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "If you don't arrive and haven't contacted us, it's a no-show: any deposit is kept and the clinic may ask for full prepayment on future bookings.",
+      "full_policy_text": "1. An appointment is a no-show if the client has not arrived and has not contacted the clinic within 15 minutes of the appointment start time.\n\n2. For services that need a deposit, the deposit is retained.\n\n3. For services with no deposit (SVC-001, SVC-002, SVC-003, SVC-017, SVC-018), no charge is made for a first no-show.\n\n4. After any no-show, the clinic may require full prepayment of the treatment price for future bookings for 12 months. This is decided by the Clinic Manager.\n\n5. A no-show on a course session counts as a used session (see POL-004).\n\n6. Records of no-shows are kept in the client record under POL-012.",
+      "clauses": [
+        "An appointment is a no-show if the client has not arrived and has not contacted the clinic within 15 minutes of the appointment start time.",
+        "For services that need a deposit, the deposit is retained.",
+        "For services with no deposit (SVC-001, SVC-002, SVC-003, SVC-017, SVC-018), no charge is made for a first no-show.",
+        "After any no-show, the clinic may require full prepayment of the treatment price for future bookings for 12 months. This is decided by the Clinic Manager.",
+        "A no-show on a course session counts as a used session (see POL-004).",
+        "Records of no-shows are kept in the client record under POL-012."
+      ],
+      "conditions": [
+        "15 minutes after start with no contact."
+      ],
+      "exceptions": [
+        "Genuine emergencies are reviewed by the Clinic Manager. The AI receptionist must not promise an exception."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-003",
+        "POL-004",
+        "POL-006",
+        "POL-012"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-008",
+      "policy_name": "Refund Policy",
+      "file": "policies/POL-008_refund_policy.md",
+      "version": "1.1",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-09-01",
+      "customer_summary": "Deposits are refunded as set out in the cancellation policy. Completed treatments are not normally refunded, but any concern about a treatment is looked at by a human. Refunds are never decided by the AI receptionist.",
+      "full_policy_text": "1. Deposit refunds follow POL-003 and POL-004. Refunds are made to the original payment card, normally within 5 to 10 working days.\n\n2. Consultation fees (SVC-001, SVC-002) are not refunded once the consultation has taken place. They are credited under POL-002 where a qualifying treatment is booked.\n\n3. Treatments that have been carried out are not normally refunded, because results and skin response vary between people. If a client is unhappy with a treatment, they should contact the clinic within 14 days. The Clinic Manager and the practitioner will review the concern and may offer a review appointment, a corrective option or a goodwill refund. Any such outcome is a decision for the Clinic Manager.\n\n4. Courses (SVC-009, SVC-012): a full refund, including the deposit, is available if the course is cancelled within 14 days of purchase and before the first session is carried out. After the first session, unused sessions are not refunded, and remain valid for 6 months from purchase.\n\n5. If a practitioner decides that continuing a course is not appropriate for clinical reasons, unused sessions are refunded at one third of the course price per unused session.\n\n6. Refund disputes, chargebacks and goodwill requests must be passed to a human. The AI receptionist must not promise, agree or deny a refund.",
+      "clauses": [
+        "Deposit refunds follow POL-003 and POL-004. Refunds are made to the original payment card, normally within 5 to 10 working days.",
+        "Consultation fees (SVC-001, SVC-002) are not refunded once the consultation has taken place. They are credited under POL-002 where a qualifying treatment is booked.",
+        "Treatments that have been carried out are not normally refunded, because results and skin response vary between people. If a client is unhappy with a treatment, they should contact the clinic within 14 days. The Clinic Manager and the practitioner will review the concern and may offer a review appointment, a corrective option or a goodwill refund. Any such outcome is a decision for the Clinic Manager.",
+        "Courses (SVC-009, SVC-012): a full refund, including the deposit, is available if the course is cancelled within 14 days of purchase and before the first session is carried out. After the first session, unused sessions are not refunded, and remain valid for 6 months from purchase.",
+        "If a practitioner decides that continuing a course is not appropriate for clinical reasons, unused sessions are refunded at one third of the course price per unused session.",
+        "Refund disputes, chargebacks and goodwill requests must be passed to a human. The AI receptionist must not promise, agree or deny a refund."
+      ],
+      "conditions": [
+        "Complaints about completed treatments should be raised within 14 days.",
+        "Course cancellation: full refund within 14 days and before the first session."
+      ],
+      "exceptions": [
+        "Clinical decision to stop a course: unused sessions refunded pro rata.",
+        "Any goodwill refund is at the Clinic Manager's discretion."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-009",
+        "SVC-012",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-010",
+        "SVC-011",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-011"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-009",
+      "policy_name": "Payment Policy",
+      "file": "policies/POL-009_payment_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "We accept major cards, contactless, Apple Pay, Google Pay, and cash for balances at the clinic. Deposits are by card only. We don't accept cheques.",
+      "full_policy_text": "1. All prices are in pounds sterling (GBP) and are the prices charged by the clinic.\n\n2. Accepted at the clinic: Visa, Mastercard, American Express, contactless card, Apple Pay, Google Pay, and cash for balances. Cheques are not accepted.\n\n3. Deposits can only be paid by card, through the secure payment link sent by the clinic.\n\n4. The balance of the treatment price (after the deposit and any consultation credit) is payable at the end of the appointment.\n\n5. Courses (SVC-009, SVC-012) are paid in full at the first session: the deposit is paid at booking and the balance is due at the first session.\n\n6. A receipt is sent by email after payment.\n\n7. 'From' prices for injectable treatments (SVC-014, SVC-015, SVC-016) are starting prices. The final price is confirmed after assessment and before treatment begins.\n\n8. The clinic's standard payment arrangements are those listed in this policy. Any other arrangement, for example paying in instalments, must be agreed with the Clinic Manager in advance. The AI receptionist cannot offer or confirm other arrangements.",
+      "clauses": [
+        "All prices are in pounds sterling (GBP) and are the prices charged by the clinic.",
+        "Accepted at the clinic: Visa, Mastercard, American Express, contactless card, Apple Pay, Google Pay, and cash for balances. Cheques are not accepted.",
+        "Deposits can only be paid by card, through the secure payment link sent by the clinic.",
+        "The balance of the treatment price (after the deposit and any consultation credit) is payable at the end of the appointment.",
+        "Courses (SVC-009, SVC-012) are paid in full at the first session: the deposit is paid at booking and the balance is due at the first session.",
+        "A receipt is sent by email after payment.",
+        "'From' prices for injectable treatments (SVC-014, SVC-015, SVC-016) are starting prices. The final price is confirmed after assessment and before treatment begins.",
+        "The clinic's standard payment arrangements are those listed in this policy. Any other arrangement, for example paying in instalments, must be agreed with the Clinic Manager in advance. The AI receptionist cannot offer or confirm other arrangements."
+      ],
+      "conditions": [
+        "Deposits by card only.",
+        "Cash accepted for balances at the clinic only."
+      ],
+      "exceptions": [
+        "Any non-standard payment arrangement is decided by the Clinic Manager."
+      ],
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "related_policy_ids": [
+        "POL-003",
+        "POL-008"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-010",
+      "policy_name": "Promotion Terms",
+      "file": "policies/POL-010_promotion_terms.md",
+      "version": "1.2",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-11-16",
+      "customer_summary": "Offers only apply between their start and end dates, can't be combined with each other, and don't apply to injectable treatments. Expired offers can't be used.",
+      "full_policy_text": "1. A promotion applies only to appointments that take place on or between its start date and end date (inclusive). A booking made during the offer period for an appointment after the end date does not qualify.\n\n2. Expired or inactive promotions cannot be honoured, even if the client saw the offer earlier.\n\n3. Only one promotion can be applied to a booking. Promotions cannot be combined with each other or with any other discount.\n\n4. Consultation credit (POL-002) is a payment credit and not a discount, and can be used together with one active promotion.\n\n5. Promotions do not apply to injectable treatments (SVC-002, SVC-014, SVC-015, SVC-016).\n\n6. The deposit for a promoted service is based on the standard listed price (see POL-003).\n\n7. Promotions have no cash value and cannot be transferred.\n\n8. The clinic may withdraw a promotion early. The status and dates in the promotions register are the definitive reference. The AI receptionist must check the status and dates before mentioning a promotion and must never describe an expired promotion as available.\n\n9. Promotions are not retrospective and cannot be applied to appointments already completed.",
+      "clauses": [
+        "A promotion applies only to appointments that take place on or between its start date and end date (inclusive). A booking made during the offer period for an appointment after the end date does not qualify.",
+        "Expired or inactive promotions cannot be honoured, even if the client saw the offer earlier.",
+        "Only one promotion can be applied to a booking. Promotions cannot be combined with each other or with any other discount.",
+        "Consultation credit (POL-002) is a payment credit and not a discount, and can be used together with one active promotion.",
+        "Promotions do not apply to injectable treatments (SVC-002, SVC-014, SVC-015, SVC-016).",
+        "The deposit for a promoted service is based on the standard listed price (see POL-003).",
+        "Promotions have no cash value and cannot be transferred.",
+        "The clinic may withdraw a promotion early. The status and dates in the promotions register are the definitive reference. The AI receptionist must check the status and dates before mentioning a promotion and must never describe an expired promotion as available.",
+        "Promotions are not retrospective and cannot be applied to appointments already completed."
+      ],
+      "conditions": [
+        "Valid from start date to end date inclusive, based on the appointment date.",
+        "One promotion per booking."
+      ],
+      "exceptions": [
+        "Consultation credit can be used with an active promotion."
+      ],
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-009",
+        "SVC-013"
+      ],
+      "related_policy_ids": [
+        "POL-002",
+        "POL-003"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-011",
+      "policy_name": "Customer Communication Policy",
+      "file": "policies/POL-011_customer_communication_policy.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "We reply to emails and enquiry forms within 1 working day. We don't give clinical advice by SMS or AI chat. Marketing messages are only sent if you have opted in.",
+      "full_policy_text": "1. The clinic communicates by telephone, email, website enquiry form, website chat (AI receptionist) and SMS.\n\n2. Emails and website enquiries are answered within 1 working day (Tuesday to Saturday). Telephone calls are answered during opening hours.\n\n3. An appointment confirmation is sent when a booking is confirmed. A reminder is sent by SMS about 72 hours before the appointment.\n\n4. The AI receptionist will say it is an AI assistant when asked and will hand over to a human when asked.\n\n5. Clinical advice, individual suitability questions, and advice on symptoms are not given by SMS or by the AI receptionist. They are passed to a practitioner.\n\n6. Marketing messages are sent only to clients who have opted in, and clients can opt out at any time.\n\n7. Complaints are acknowledged within 2 working days and are handled by the Clinic Manager, with the relevant practitioner involved where the complaint is clinical.\n\n8. If a client reports symptoms after treatment, the AI receptionist directs them to contact the clinic immediately, and to call 999 in an emergency.",
+      "clauses": [
+        "The clinic communicates by telephone, email, website enquiry form, website chat (AI receptionist) and SMS.",
+        "Emails and website enquiries are answered within 1 working day (Tuesday to Saturday). Telephone calls are answered during opening hours.",
+        "An appointment confirmation is sent when a booking is confirmed. A reminder is sent by SMS about 72 hours before the appointment.",
+        "The AI receptionist will say it is an AI assistant when asked and will hand over to a human when asked.",
+        "Clinical advice, individual suitability questions, and advice on symptoms are not given by SMS or by the AI receptionist. They are passed to a practitioner.",
+        "Marketing messages are sent only to clients who have opted in, and clients can opt out at any time.",
+        "Complaints are acknowledged within 2 working days and are handled by the Clinic Manager, with the relevant practitioner involved where the complaint is clinical.",
+        "If a client reports symptoms after treatment, the AI receptionist directs them to contact the clinic immediately, and to call 999 in an emergency."
+      ],
+      "conditions": [
+        "Replies within 1 working day (Tuesday to Saturday).",
+        "Complaints acknowledged within 2 working days."
+      ],
+      "exceptions": [
+        "Urgent clinical concerns should be raised by telephone, not email."
+      ],
+      "related_service_ids": [],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-012"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    },
+    {
+      "policy_id": "POL-012",
+      "policy_name": "Privacy and Data Handling Summary",
+      "file": "policies/POL-012_privacy_data_handling_summary.md",
+      "version": "1.0",
+      "effective_date": "2026-01-01",
+      "last_updated": "2026-06-01",
+      "customer_summary": "We collect only what we need to book and treat you safely. Records are kept for 8 years after your last treatment. You can ask to see or correct your data. Contact privacy@example.com.",
+      "full_policy_text": "1. The data controller is Aurelia Aesthetics Studio Ltd (fictional). Privacy requests can be sent to privacy@example.com.\n\n2. The clinic collects contact details, appointment history, payment records, health and skin questionnaire answers, consultation notes and, with consent, treatment photographs.\n\n3. Data is used to arrange appointments, deliver treatment safely, take payments, handle enquiries and complaints, and comply with legal obligations. Marketing is sent only with consent.\n\n4. Client treatment records are kept for 8 years after the last treatment. Website chat transcripts are kept for 12 months. Marketing consent records are kept until withdrawn.\n\n5. Data is shared only with service providers that help run the clinic (for example the booking system and the payment processor), or where required by law, or with the client's consent.\n\n6. Under UK data protection law, clients can ask for access to their data, correction of inaccurate data, restriction or objection to processing, and erasure, subject to legal retention obligations.\n\n7. Clients should avoid sharing detailed health information through the AI receptionist. Such information should be given to a practitioner in person or on the clinic's forms.\n\n8. Complaints about data handling can be raised with the clinic first, and with the Information Commissioner's Office.",
+      "clauses": [
+        "The data controller is Aurelia Aesthetics Studio Ltd (fictional). Privacy requests can be sent to privacy@example.com.",
+        "The clinic collects contact details, appointment history, payment records, health and skin questionnaire answers, consultation notes and, with consent, treatment photographs.",
+        "Data is used to arrange appointments, deliver treatment safely, take payments, handle enquiries and complaints, and comply with legal obligations. Marketing is sent only with consent.",
+        "Client treatment records are kept for 8 years after the last treatment. Website chat transcripts are kept for 12 months. Marketing consent records are kept until withdrawn.",
+        "Data is shared only with service providers that help run the clinic (for example the booking system and the payment processor), or where required by law, or with the client's consent.",
+        "Under UK data protection law, clients can ask for access to their data, correction of inaccurate data, restriction or objection to processing, and erasure, subject to legal retention obligations.",
+        "Clients should avoid sharing detailed health information through the AI receptionist. Such information should be given to a practitioner in person or on the clinic's forms.",
+        "Complaints about data handling can be raised with the clinic first, and with the Information Commissioner's Office."
+      ],
+      "conditions": [
+        "Treatment records kept 8 years after last treatment.",
+        "Chat transcripts kept 12 months."
+      ],
+      "exceptions": [
+        "Erasure requests are subject to legal retention obligations."
+      ],
+      "related_service_ids": [],
+      "related_policy_ids": [
+        "POL-007",
+        "POL-011"
+      ],
+      "approved_by_role": "Clinic Manager",
+      "synthetic": true
+    }
+  ]
+}

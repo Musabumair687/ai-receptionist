@@ -1,0 +1,1072 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not a real clinic, practitioner or medical guidance.",
+  "record_type": "services",
+  "version": "1.0.0",
+  "effective_date": "2026-01-01",
+  "last_updated": "2026-12-09",
+  "currency": "GBP",
+  "price_notes": "price_type 'fixed' means exact price; 'from' means starting price with final quote after practitioner assessment. Deposit is determined by price tier and deducted from the final bill. related_faq_ids is populated in chunk 5.",
+  "deposit_tiers": [
+    {
+      "min_price_gbp": 0,
+      "max_price_gbp": 49.99,
+      "deposit_gbp": 0
+    },
+    {
+      "min_price_gbp": 50,
+      "max_price_gbp": 149.99,
+      "deposit_gbp": 20
+    },
+    {
+      "min_price_gbp": 150,
+      "max_price_gbp": 299.99,
+      "deposit_gbp": 40
+    },
+    {
+      "min_price_gbp": 300,
+      "max_price_gbp": null,
+      "deposit_gbp": 50
+    }
+  ],
+  "services": [
+    {
+      "service_id": "SVC-001",
+      "name": "Skin Consultation",
+      "category": "Consultations",
+      "customer_description": "A relaxed 30-minute one-to-one conversation about your skin, goals and treatment options, with a skin analysis and a written plan. No treatment is carried out. The fee is credited against a non-injectable treatment booked within 14 days.",
+      "duration_minutes": 30,
+      "sessions_included": 1,
+      "price_gbp": 25.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": false,
+      "deposit_gbp": 0,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Come with a clean face if possible and bring a list of the skincare products you currently use. You will complete a short health and skin questionnaire.",
+      "aftercare_info": "No aftercare needed as no treatment is carried out. You will receive a written summary of the discussion.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Held in clinic only.",
+        "Credit of £25 applies once to a non-injectable treatment booked within 14 days (POL-002)."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-002",
+        "FAQ-005",
+        "FAQ-007",
+        "FAQ-009",
+        "FAQ-010",
+        "FAQ-012",
+        "FAQ-014",
+        "FAQ-016",
+        "FAQ-019",
+        "FAQ-048",
+        "FAQ-053",
+        "FAQ-054"
+      ],
+      "related_document_ids": [
+        "DOC-002",
+        "DOC-004"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-002",
+      "name": "Injectables Consultation",
+      "category": "Consultations",
+      "customer_description": "A 30-minute in-depth consultation with our Lead Aesthetic Practitioner to discuss injectable treatment options. Injectable treatments are not normally carried out at this first visit. The fee is credited against an injectable treatment booked within 14 days.",
+      "duration_minutes": 30,
+      "sessions_included": 1,
+      "price_gbp": 30.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": false,
+      "deposit_gbp": 0,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please bring a list of any medicines, supplements and previous aesthetic treatments. Your practitioner will ask about your medical history.",
+      "aftercare_info": "No aftercare needed as no treatment is carried out. A written summary may be provided.",
+      "availability_status": "limited_availability",
+      "availability_notes": "Tuesdays, Thursdays and Saturdays with PRAC-001 only.",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Tuesday, Thursday and Saturday only.",
+        "Credit of £30 applies once to SVC-014, SVC-015 or SVC-016 booked within 14 days (POL-002)."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001"
+      ],
+      "related_faq_ids": [
+        "FAQ-003",
+        "FAQ-004",
+        "FAQ-005",
+        "FAQ-007",
+        "FAQ-011",
+        "FAQ-015",
+        "FAQ-016",
+        "FAQ-017",
+        "FAQ-019",
+        "FAQ-055"
+      ],
+      "related_document_ids": [
+        "DOC-002",
+        "DOC-010"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human.",
+        "Customer asks about dosage, product choice, brand names or expected results (practitioner only).",
+        "Customer is under 18 or age is uncertain."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-003",
+      "name": "Treatment Review",
+      "category": "Consultations",
+      "customer_description": "A 20-minute check-in to see how your skin has responded after a treatment. Complimentary within 4 weeks of a treatment at Aurelia.",
+      "duration_minutes": 20,
+      "sessions_included": 1,
+      "price_gbp": 0.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": false,
+      "deposit_gbp": 0,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Bring any questions and, if helpful, photos you have taken since treatment.",
+      "aftercare_info": "Your practitioner may update your aftercare plan.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Complimentary only within 4 weeks of the original treatment; otherwise please call us.",
+        "Not a substitute for urgent advice. Concerns after treatment should be raised with the clinic straight away."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002",
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-045"
+      ],
+      "related_document_ids": [
+        "DOC-003",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-004",
+      "name": "Aurelia Renewal Facial",
+      "category": "Skin Rejuvenation",
+      "customer_description": "Our signature 60-minute facial: cleanse, exfoliation, massage, mask and finishing products selected for your skin type after a short skin check.",
+      "duration_minutes": 60,
+      "sessions_included": 1,
+      "price_gbp": 75.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Skin check and health questionnaire at the start of every appointment."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-002",
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-001",
+        "FAQ-005",
+        "FAQ-008",
+        "FAQ-013",
+        "FAQ-027",
+        "FAQ-043",
+        "FAQ-047",
+        "FAQ-049",
+        "FAQ-057"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-005",
+      "name": "Deep Cleanse and Extraction Facial",
+      "category": "Skin Rejuvenation",
+      "customer_description": "A 60-minute facial for congested skin, with deep cleansing, gentle steam, manual extractions, a calming mask and SPF. Skin may look pink briefly afterwards.",
+      "duration_minutes": 60,
+      "sessions_included": 1,
+      "price_gbp": 65.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "May not be suitable on skin with certain conditions; the practitioner decides at the skin check."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-002",
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-001",
+        "FAQ-005",
+        "FAQ-013",
+        "FAQ-043",
+        "FAQ-047"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-006",
+      "name": "Dermaplaning Facial",
+      "category": "Skin Rejuvenation",
+      "customer_description": "A 45-minute treatment using a sterile blade to exfoliate the skin surface and remove fine facial hair, followed by hydrating products.",
+      "duration_minutes": 45,
+      "sessions_included": 1,
+      "price_gbp": 55.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Skin check at the start of the appointment."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-001",
+        "FAQ-005",
+        "FAQ-013",
+        "FAQ-043"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-007",
+      "name": "Light Chemical Peel",
+      "category": "Chemical Peels",
+      "customer_description": "A 40-minute superficial peel to refresh the skin's surface. Peel strength and type are chosen by your practitioner after consultation.",
+      "duration_minutes": 40,
+      "sessions_included": 1,
+      "price_gbp": 70.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "First-time peel clients must have a Skin Consultation (SVC-001) first.",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required before a first peel (SVC-001).",
+        "Patch test may be required at the practitioner's discretion."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-009",
+        "FAQ-012",
+        "FAQ-023",
+        "FAQ-053",
+        "FAQ-056",
+        "FAQ-060"
+      ],
+      "related_document_ids": [
+        "DOC-006",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-008",
+      "name": "Targeted Advanced Peel",
+      "category": "Chemical Peels",
+      "customer_description": "A 45-minute peel plan targeting specific skin concerns, set by your practitioner after consultation.",
+      "duration_minutes": 45,
+      "sessions_included": 1,
+      "price_gbp": 95.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Consultation (SVC-001) required first.",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "temporarily_unavailable",
+      "availability_notes": "Not currently bookable while the practitioner completes additional product training. Waiting list available through reception. No return date confirmed.",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Currently unavailable for booking.",
+        "Consultation required first (SVC-001)."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-023"
+      ],
+      "related_document_ids": [
+        "DOC-006",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-009",
+      "name": "Light Chemical Peel Course (3 sessions)",
+      "category": "Chemical Peels",
+      "customer_description": "Three Light Chemical Peel sessions (40 minutes each) at a saving of £21 on the single-session price. Sessions are spaced by your practitioner.",
+      "duration_minutes": 40,
+      "sessions_included": 3,
+      "price_gbp": 189.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "First-time peel clients must have a Skin Consultation (SVC-001) first.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "All 3 sessions must be used within 6 months of purchase.",
+        "Course is non-transferable.",
+        "First session is booked at the time of purchase.",
+        "Deposit is £40 for the whole course."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-012",
+        "FAQ-034",
+        "FAQ-042",
+        "FAQ-048",
+        "FAQ-060"
+      ],
+      "related_document_ids": [
+        "DOC-006",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-008"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-010",
+      "name": "Microneedling - Face",
+      "category": "Microneedling",
+      "customer_description": "A 60-minute treatment using fine needles to create controlled micro-channels in the skin of the face, with a professional serum. Treatment plan is set at consultation.",
+      "duration_minutes": 60,
+      "sessions_included": 1,
+      "price_gbp": 150.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Skin Consultation (SVC-001) required before a first microneedling session.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles. Skin may appear red or feel tight after treatment.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required first (SVC-001).",
+        "Tuesday to Friday only."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-002",
+        "FAQ-005",
+        "FAQ-010",
+        "FAQ-026",
+        "FAQ-046",
+        "FAQ-053",
+        "FAQ-054"
+      ],
+      "related_document_ids": [
+        "DOC-005",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-011",
+      "name": "Microneedling - Face and Neck",
+      "category": "Microneedling",
+      "customer_description": "A 75-minute microneedling session covering the face and neck. Treatment plan is set at consultation.",
+      "duration_minutes": 75,
+      "sessions_included": 1,
+      "price_gbp": 190.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Skin Consultation (SVC-001) required before a first microneedling session.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles. Skin may appear red or feel tight after treatment.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required first (SVC-001).",
+        "Tuesday to Friday only."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001",
+        "PRAC-002"
+      ],
+      "related_faq_ids": [
+        "FAQ-002",
+        "FAQ-005",
+        "FAQ-010",
+        "FAQ-026",
+        "FAQ-046"
+      ],
+      "related_document_ids": [
+        "DOC-005",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-012",
+      "name": "Microneedling Course - Face (3 sessions)",
+      "category": "Microneedling",
+      "customer_description": "Three Microneedling - Face sessions (60 minutes each) at a saving of £30 on the single-session price. Spacing is set by your practitioner.",
+      "duration_minutes": 60,
+      "sessions_included": 3,
+      "price_gbp": 420.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Skin Consultation (SVC-001) required before the first session.",
+      "deposit_required": true,
+      "deposit_gbp": 50,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation. Your practitioner will explain how to prepare your skin beforehand.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "All 3 sessions must be used within 6 months of purchase.",
+        "Course is non-transferable.",
+        "First session is booked at the time of purchase.",
+        "Deposit is £50 for the whole course.",
+        "Tuesday to Friday only."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-002",
+        "PRAC-001"
+      ],
+      "related_faq_ids": [
+        "FAQ-002",
+        "FAQ-005",
+        "FAQ-026",
+        "FAQ-034",
+        "FAQ-042",
+        "FAQ-046"
+      ],
+      "related_document_ids": [
+        "DOC-005",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-008"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-013",
+      "name": "Deep Hydration Facial",
+      "category": "Skin Hydration",
+      "customer_description": "A 50-minute facial focused on moisture, with cleansing, gentle exfoliation, a hydrating serum infusion and a soothing mask.",
+      "duration_minutes": 50,
+      "sessions_included": 1,
+      "price_gbp": 80.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": true,
+      "deposit_gbp": 20,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Please arrive with a clean face or allow a few minutes to cleanse on arrival. Tell us about any change to your skincare, health or medication before your appointment. Your practitioner will give any treatment-specific instructions at booking or consultation.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Skin check at the start of every appointment."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-001",
+        "FAQ-005",
+        "FAQ-013",
+        "FAQ-021",
+        "FAQ-043",
+        "FAQ-047"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-014",
+      "name": "Anti-Wrinkle Injectable Treatment",
+      "category": "Injectable Treatments",
+      "customer_description": "A prescription-only injectable treatment for areas of expression lines, carried out only after a consultation and individual assessment by our Lead Aesthetic Practitioner. Price shown is the starting price for one area; your final quote is confirmed after assessment. Treatment only goes ahead if the practitioner considers it appropriate.",
+      "duration_minutes": 30,
+      "sessions_included": 1,
+      "price_gbp": 180.0,
+      "price_type": "from",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Injectables Consultation (SVC-002) required first; not normally carried out at the same visit.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Your practitioner will give preparation instructions after your consultation.",
+      "aftercare_info": "Aftercare is explained in person and provided in writing by your practitioner. Contact the clinic promptly if you have concerns.",
+      "availability_status": "limited_availability",
+      "availability_notes": "Tuesdays, Thursdays and Saturdays with PRAC-001 only.",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required first (SVC-002).",
+        "Tuesday, Thursday and Saturday only.",
+        "Price is a 'from' price; final quote after assessment.",
+        "Excluded from promotions."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001"
+      ],
+      "related_faq_ids": [
+        "FAQ-004",
+        "FAQ-005",
+        "FAQ-011",
+        "FAQ-015",
+        "FAQ-017",
+        "FAQ-050"
+      ],
+      "related_document_ids": [
+        "DOC-010",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-010"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human.",
+        "Customer asks about dosage, product choice, brand names or expected results (practitioner only).",
+        "Customer is under 18 or age is uncertain."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-015",
+      "name": "Dermal Filler Treatment",
+      "category": "Injectable Treatments",
+      "customer_description": "A hyaluronic acid-based filler treatment to add volume or definition to selected areas, planned after consultation and assessment. Price shown is the starting price for a single area; final quote after assessment. Treatment only goes ahead if the practitioner considers it appropriate.",
+      "duration_minutes": 45,
+      "sessions_included": 1,
+      "price_gbp": 220.0,
+      "price_type": "from",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Injectables Consultation (SVC-002) required first; not normally carried out at the same visit.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Your practitioner will give preparation instructions after your consultation.",
+      "aftercare_info": "Aftercare is explained in person and provided in writing by your practitioner. Contact the clinic promptly if you have concerns.",
+      "availability_status": "limited_availability",
+      "availability_notes": "Tuesdays, Thursdays and Saturdays with PRAC-001 only.",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required first (SVC-002).",
+        "Tuesday, Thursday and Saturday only.",
+        "Price is a 'from' price; final quote after assessment.",
+        "Excluded from promotions."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001"
+      ],
+      "related_faq_ids": [
+        "FAQ-003",
+        "FAQ-005",
+        "FAQ-011",
+        "FAQ-017",
+        "FAQ-050",
+        "FAQ-055",
+        "FAQ-059"
+      ],
+      "related_document_ids": [
+        "DOC-010",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-010"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human.",
+        "Customer asks about dosage, product choice, brand names or expected results (practitioner only).",
+        "Customer is under 18 or age is uncertain."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-016",
+      "name": "Skin Booster Injectable Treatment",
+      "category": "Injectable Treatments",
+      "customer_description": "An injectable hydration treatment aimed at improving skin's surface moisture and texture, planned after consultation and assessment. Price shown is a starting price; final quote after assessment. Treatment only goes ahead if the practitioner considers it appropriate.",
+      "duration_minutes": 45,
+      "sessions_included": 1,
+      "price_gbp": 250.0,
+      "price_type": "from",
+      "currency": "GBP",
+      "consultation_required": true,
+      "consultation_requirement_detail": "Injectables Consultation (SVC-002) required first; not normally carried out at the same visit.",
+      "deposit_required": true,
+      "deposit_gbp": 40,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Your practitioner will give preparation instructions after your consultation.",
+      "aftercare_info": "Aftercare is explained in person and provided in writing by your practitioner. Contact the clinic promptly if you have concerns.",
+      "availability_status": "limited_availability",
+      "availability_notes": "Tuesdays, Thursdays and Saturdays with PRAC-001 only.",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Consultation required first (SVC-002).",
+        "Tuesday, Thursday and Saturday only.",
+        "Price is a 'from' price; final quote after assessment.",
+        "Excluded from promotions."
+      ],
+      "practitioner_assessment_required": true,
+      "clinically_sensitive": true,
+      "performed_by": [
+        "PRAC-001"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-011",
+        "FAQ-017",
+        "FAQ-050"
+      ],
+      "related_document_ids": [
+        "DOC-010",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-002",
+        "POL-003",
+        "POL-004",
+        "POL-005",
+        "POL-010"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human.",
+        "Customer asks about dosage, product choice, brand names or expected results (practitioner only).",
+        "Customer is under 18 or age is uncertain."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-017",
+      "name": "LED Light Therapy",
+      "category": "LED Treatments",
+      "customer_description": "A 30-minute session using LED light panels, with cleansing beforehand and moisturiser afterwards. Light therapy is a non-invasive treatment; individual results vary and are not guaranteed.",
+      "duration_minutes": 30,
+      "sessions_included": 1,
+      "price_gbp": 40.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": false,
+      "deposit_gbp": 0,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Arrive with a clean face or allow time to cleanse. Tell us about any medicines or products you use on your skin, and complete the short screening form.",
+      "aftercare_info": "You will be given written aftercare for this treatment. Your practitioner will explain what to do and what to avoid. If you are worried about how your skin looks or feels afterwards, contact the clinic; do not wait to see if it settles.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Screening form required before treatment.",
+        "No deposit required."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-002",
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-006",
+        "FAQ-013"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    },
+    {
+      "service_id": "SVC-018",
+      "name": "LED Add-On",
+      "category": "LED Treatments",
+      "customer_description": "A 20-minute LED light session added to another treatment on the same day.",
+      "duration_minutes": 20,
+      "sessions_included": 1,
+      "price_gbp": 25.0,
+      "price_type": "fixed",
+      "currency": "GBP",
+      "consultation_required": false,
+      "consultation_requirement_detail": "",
+      "deposit_required": false,
+      "deposit_gbp": 0,
+      "deposit_policy_ref": "POL-003",
+      "preparation_info": "Same as your main treatment; complete the screening form.",
+      "aftercare_info": "Follow the aftercare for your main treatment.",
+      "availability_status": "available",
+      "availability_notes": "",
+      "booking_restrictions": [
+        "Clients must be 18 or over.",
+        "Only available when booked alongside another treatment (not alongside SVC-001, SVC-002 or SVC-003).",
+        "Screening form required.",
+        "No deposit required."
+      ],
+      "practitioner_assessment_required": false,
+      "clinically_sensitive": false,
+      "performed_by": [
+        "PRAC-003"
+      ],
+      "related_faq_ids": [
+        "FAQ-005",
+        "FAQ-006"
+      ],
+      "related_document_ids": [
+        "DOC-007",
+        "DOC-008",
+        "DOC-009"
+      ],
+      "related_policy_ids": [
+        "POL-001",
+        "POL-003",
+        "POL-004",
+        "POL-005"
+      ],
+      "escalation_conditions": [
+        "Customer asks whether they are suitable or safe for this treatment (hand off to practitioner).",
+        "Customer mentions pregnancy, breastfeeding, medication, a medical condition, allergy or skin condition in relation to this treatment.",
+        "Customer reports a reaction or unexpected symptom after treatment (follow ESC rules; do not reassure).",
+        "Customer asks for a refund, complains, or requests a human."
+      ],
+      "synthetic": true
+    }
+  ]
+}

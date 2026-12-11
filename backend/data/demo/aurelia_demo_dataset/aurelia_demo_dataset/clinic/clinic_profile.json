@@ -1,0 +1,248 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not a real clinic, practitioner or medical guidance.",
+  "record_type": "clinic_profile",
+  "version": "1.0.0",
+  "effective_date": "2026-01-01",
+  "last_updated": "2026-12-09",
+  "clinic_id": "CLINIC-001",
+  "name": "Aurelia Skin & Aesthetics Studio",
+  "legal_name": "Aurelia Aesthetics Studio Ltd (fictional)",
+  "business_type": "Independent, owner-operated aesthetic clinic",
+  "owner_practitioner_id": "PRAC-001",
+  "established_year": 2019,
+  "positioning": "Professional, welcoming, transparent, consultation-led",
+  "target_customers": "Adults (18+) interested in aesthetic and skin treatments",
+  "description": "Aurelia is a small, owner-operated skin and aesthetics studio on the ground floor of a converted textile warehouse in central Manchester. Founded in 2019 by Elena Marsh, the clinic offers facials, peels, microneedling, LED, and a limited range of injectable treatments. Every new treatment journey begins with a conversation: practitioners explain options, prices and what to expect, and no one is pressured to book on the day. The studio has three treatment rooms, a private consultation room and a small reception area.",
+  "locale": {
+    "country": "United Kingdom",
+    "language": "en-GB",
+    "currency": "GBP",
+    "currency_symbol": "£",
+    "timezone": "Europe/London"
+  },
+  "contact": {
+    "phone": "0161 496 0123",
+    "phone_note": "Fictional number from the Ofcom drama range; not a real line.",
+    "email": "reception@example.com",
+    "website": "https://www.aurelia-studio.example",
+    "online_booking_url": "https://www.aurelia-studio.example/book",
+    "social_media": "Instagram: @aurelia.studio.example (fictional)",
+    "emergency_note": "The clinic is not an emergency service. In an emergency, call 999."
+  },
+  "address": {
+    "fictional_label": "FICTIONAL ADDRESS - does not exist",
+    "line_1": "Suite 3, 27 Linden Row",
+    "city": "Manchester",
+    "county": "Greater Manchester",
+    "postcode": "M1 9ZZ",
+    "country": "United Kingdom",
+    "display": "Suite 3, 27 Linden Row, Manchester, M1 9ZZ"
+  },
+  "opening_hours": [
+    {
+      "day": "Monday",
+      "status": "closed",
+      "open": null,
+      "close": null
+    },
+    {
+      "day": "Tuesday",
+      "status": "open",
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "day": "Wednesday",
+      "status": "open",
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "day": "Thursday",
+      "status": "open",
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": "Friday",
+      "status": "open",
+      "open": "09:30",
+      "close": "17:30"
+    },
+    {
+      "day": "Saturday",
+      "status": "open",
+      "open": "09:30",
+      "close": "16:00"
+    },
+    {
+      "day": "Sunday",
+      "status": "closed",
+      "open": null,
+      "close": null
+    }
+  ],
+  "opening_hours_notes": [
+    "Last appointment must finish by closing time.",
+    "Appointments are by booking only; there is no walk-in service.",
+    "Reception phone is answered during opening hours. Emails are answered within 1 working day (Tuesday to Saturday)."
+  ],
+  "closed_days": [
+    "Monday",
+    "Sunday"
+  ],
+  "holiday_arrangements": {
+    "general": "Closed on Christmas Day, Boxing Day, New Year's Day and Good Friday. Other bank holidays that fall on a Tuesday to Saturday follow normal hours unless announced. Monday and Sunday bank holidays make no difference as the clinic is already closed.",
+    "christmas_new_year_2026_27": [
+      {
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "hours": "10:00-14:00"
+      },
+      {
+        "date": "2026-12-25",
+        "day": "Friday",
+        "hours": "Closed (Christmas Day)"
+      },
+      {
+        "date": "2026-12-26",
+        "day": "Saturday",
+        "hours": "Closed (Boxing Day)"
+      },
+      {
+        "date": "2026-12-29",
+        "day": "Tuesday",
+        "hours": "10:00-19:00"
+      },
+      {
+        "date": "2026-12-30",
+        "day": "Wednesday",
+        "hours": "10:00-19:00"
+      },
+      {
+        "date": "2026-12-31",
+        "day": "Thursday",
+        "hours": "10:00-16:00"
+      },
+      {
+        "date": "2027-01-01",
+        "day": "Friday",
+        "hours": "Closed (New Year's Day)"
+      },
+      {
+        "date": "2027-01-02",
+        "day": "Saturday",
+        "hours": "09:30-16:00"
+      }
+    ],
+    "note": "Dates not listed above (for example 22 and 23 December) follow normal opening hours."
+  },
+  "directions": {
+    "summary": "The studio is on the ground floor of a converted warehouse on Linden Row, a short walk from the city-centre shopping area. The entrance is marked with an 'Aurelia' sign beside the main door; buzz Suite 3.",
+    "disclaimer": "Fictional location. Walking times are illustrative only."
+  },
+  "parking": {
+    "on_site": "No on-site parking.",
+    "nearby": "Linden Row Car Park (fictional) is about a 3-minute walk, pay and display, open 24 hours. Limited metered on-street bays nearby with time limits.",
+    "blue_badge": "Two accessible bays are available at Linden Row Car Park (fictional). Please call if you need help with access.",
+    "reimbursement": "The clinic does not reimburse parking costs."
+  },
+  "public_transport": {
+    "tram": "Nearest tram stop is approximately a 6-minute walk (illustrative).",
+    "train": "Approximately 12 minutes' walk from the main city-centre rail station (illustrative).",
+    "bus": "Several city-centre bus routes stop within 4 minutes' walk (illustrative)."
+  },
+  "payment_methods": {
+    "accepted": [
+      "Visa",
+      "Mastercard",
+      "American Express",
+      "Contactless card",
+      "Apple Pay",
+      "Google Pay",
+      "Cash (balances at the clinic only)"
+    ],
+    "not_accepted": [
+      "Cheques",
+      "Cryptocurrency",
+      "Cash for deposits"
+    ],
+    "deposits": "Deposits are paid by card through a secure payment link sent when booking.",
+    "policy_ref": "POL-009"
+  },
+  "accessibility": {
+    "step_free_entrance": true,
+    "ground_floor_treatment_rooms": true,
+    "accessible_toilet": true,
+    "lift_required": false,
+    "assistance_dogs_welcome": true,
+    "companions": "One companion may wait in reception. A companion may not usually attend the treatment room unless agreed in advance with the practitioner.",
+    "hearing_loop": false,
+    "quiet_appointments": "Please ask when booking if you would like a quieter appointment slot or extra time.",
+    "note": "Please tell the clinic about access needs when booking so the team can prepare."
+  },
+  "consultation_arrangements": {
+    "location": "In clinic only. Video or phone consultations are not offered.",
+    "skin_consultation_service_id": "SVC-001",
+    "injectables_consultation_service_id": "SVC-002",
+    "consultation_credit": "SVC-001 and SVC-002 fees are credited once against a qualifying treatment booked within 14 days (see POL-002).",
+    "policy_ref": "POL-002"
+  },
+  "communication_channels": [
+    {
+      "channel": "Telephone",
+      "detail": "Reception, during opening hours"
+    },
+    {
+      "channel": "Email",
+      "detail": "reception@example.com, reply within 1 working day"
+    },
+    {
+      "channel": "Website enquiry form",
+      "detail": "Reply within 1 working day"
+    },
+    {
+      "channel": "AI receptionist chat",
+      "detail": "Website chat for general information and booking requests; hands over to a human for clinical or sensitive matters"
+    },
+    {
+      "channel": "SMS",
+      "detail": "Appointment confirmations and reminders only; no clinical advice by SMS"
+    }
+  ],
+  "languages_supported": {
+    "spoken_by_staff": [
+      "English",
+      "Hindi",
+      "Igbo",
+      "Polish"
+    ],
+    "written_materials": [
+      "English"
+    ],
+    "note": "Interpreters are not provided; bring a trusted adult if helpful."
+  },
+  "minimum_age": 18,
+  "regulatory_note": "Fictional demonstration clinic. Registration and insurance details shown anywhere in this dataset are placeholders only.",
+  "practitioner_ids": [
+    "PRAC-001",
+    "PRAC-002",
+    "PRAC-003",
+    "PRAC-004"
+  ],
+  "related_policy_ids": [
+    "POL-001",
+    "POL-002",
+    "POL-003",
+    "POL-004",
+    "POL-005",
+    "POL-006",
+    "POL-007",
+    "POL-008",
+    "POL-009",
+    "POL-010",
+    "POL-011",
+    "POL-012"
+  ],
+  "brand_guidelines_file": "clinic/brand_guidelines.md"
+}

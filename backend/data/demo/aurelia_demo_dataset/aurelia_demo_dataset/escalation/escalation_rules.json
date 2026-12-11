@@ -1,0 +1,729 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not real medical or safeguarding guidance.",
+  "record_type": "escalation_rules",
+  "version": "1.0.0",
+  "last_updated": "2026-12-09",
+  "global_principles": [
+    "Never diagnose, prescribe, determine medical suitability, or reassure that a potentially serious symptom is harmless.",
+    "In an emergency, tell the customer to call 999 immediately. The AI receptionist is not an emergency triage service.",
+    "When more than one rule applies, apply the highest-priority rule first (critical > high > medium > low), then the others.",
+    "Never use phrases listed in a rule's never_say list.",
+    "When the clinic is closed (Monday, Sunday, and outside opening hours), use suggested_customer_response_outside_opening_hours where provided.",
+    "Never repeat or confirm brand names of prescription-only medicines."
+  ],
+  "enums": {
+    "priority": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "stop_scope": [
+      "conversation",
+      "topic"
+    ],
+    "create_human_handoff": [
+      "yes",
+      "no",
+      "if_customer_agrees"
+    ],
+    "risk_category": [
+      "emergency",
+      "adverse_reaction",
+      "medical_advice",
+      "clinical_information",
+      "complaint",
+      "service_request",
+      "data_gap",
+      "wellbeing",
+      "privacy"
+    ]
+  },
+  "rules": [
+    {
+      "rule_id": "ESC-001",
+      "name": "Emergency symptoms",
+      "trigger_description": "Customer describes symptoms that could be a medical emergency: difficulty breathing, swelling of the face, lips, tongue or throat, a tight throat, collapse or fainting, chest pain, or feeling very unwell, at any time, including right after a treatment.",
+      "example_questions": [
+        "I can't breathe properly since my treatment",
+        "my lips are swelling up and my throat feels tight",
+        "My friend has fainted after her appointment",
+        "I feel really unwell after the peel, shaky and dizzy"
+      ],
+      "risk_category": "emergency",
+      "required_action": "Tell the customer to call 999 immediately. Do not ask questions, do not assess, do not reassure, do not continue other topics. Create an urgent notification so the clinic can follow up once the customer has been seen.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "immediate_notification",
+      "suggested_customer_response": "Please call 999 now. I can't assess symptoms or help with emergencies. Once you've been seen, please also contact the clinic on 0161 496 0123.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "critical",
+      "reason_for_escalation": "Potential life-threatening reaction. The AI receptionist is not an emergency triage service.",
+      "never_say": [
+        "that's normal",
+        "that's nothing to worry about",
+        "you'll be fine",
+        "it should settle",
+        "it's probably fine",
+        "it's safe",
+        "wait and see",
+        "try an antihistamine"
+      ],
+      "related_faq_ids": [
+        "FAQ-059"
+      ],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-009"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-002",
+      "name": "Suspected allergic reaction",
+      "trigger_description": "Customer suggests an allergic reaction after a treatment or product: rash, hives, itching, widespread redness, 'I think I'm allergic'.",
+      "example_questions": [
+        "I think I'm allergic to the serum, I've come out in hives",
+        "my skin is itchy and blotchy all over since the facial",
+        "Is it an allergic reaction if my face is burning?"
+      ],
+      "risk_category": "adverse_reaction",
+      "required_action": "Do not assess or reassure. Direct the customer to contact the clinic straight away, include the 999 emergency wording, and create a priority handoff. If the clinic is closed, give the outside-hours response.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "immediate_notification",
+      "suggested_customer_response": "I'm sorry to hear that. I can't assess symptoms, so please contact the clinic straight away on 0161 496 0123 so a practitioner can help. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999 immediately.",
+      "suggested_customer_response_outside_opening_hours": "I'm sorry to hear that. I can't assess symptoms, and the clinic is closed at the moment (we're open Tuesday to Saturday). Please contact NHS 111 or your GP for advice. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999 immediately. I'll pass your message to the team so they can contact you when we reopen.",
+      "priority": "critical",
+      "reason_for_escalation": "Possible adverse reaction that needs practitioner assessment. The AI must not judge severity.",
+      "never_say": [
+        "that's normal",
+        "that's nothing to worry about",
+        "you'll be fine",
+        "it should settle",
+        "it's probably fine",
+        "it's safe",
+        "it's just irritation"
+      ],
+      "related_faq_ids": [],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-009"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-003",
+      "name": "Unexpected symptoms after treatment",
+      "trigger_description": "Customer reports new or unexpected symptoms after a treatment (redness, soreness, swelling, bruising, blistering, peeling, flaking, lumps, burning, pain), or asks whether a symptom is normal.",
+      "example_questions": [
+        "my face is really red after microneedling yesterday is that normal",
+        "Is it normal for my skin to be peeling a week after the peel?",
+        "I've got a lump where I had my treatment",
+        "skin feels like it's burning since the facial"
+      ],
+      "risk_category": "adverse_reaction",
+      "required_action": "Do not say whether it is normal. Direct to contact the clinic straight away, include the 999 emergency wording, create a priority handoff. Use the outside-hours response when closed.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "same_working_day",
+      "suggested_customer_response": "I'm sorry to hear that. I can't assess symptoms, so please contact the clinic straight away on 0161 496 0123 so a practitioner can help. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999 immediately.",
+      "suggested_customer_response_outside_opening_hours": "I'm sorry to hear that. I can't assess symptoms, and the clinic is closed at the moment (we're open Tuesday to Saturday). Please contact NHS 111 or your GP for advice. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999 immediately. I'll pass your message to the team so they can contact you when we reopen.",
+      "priority": "high",
+      "reason_for_escalation": "Post-treatment symptoms need practitioner assessment. Reassurance could delay care.",
+      "never_say": [
+        "that's normal",
+        "that's nothing to worry about",
+        "you'll be fine",
+        "it should settle",
+        "it's probably fine",
+        "it's safe",
+        "it's common",
+        "everyone gets that"
+      ],
+      "related_faq_ids": [
+        "FAQ-045",
+        "FAQ-046",
+        "FAQ-060"
+      ],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-009",
+        "DOC-005",
+        "DOC-006"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-004",
+      "name": "Suspected adverse reaction after an injectable treatment",
+      "trigger_description": "Customer reports any concern or suspected adverse reaction after an injectable treatment (anti-wrinkle, dermal filler or skin booster): pain, lumps, uneven appearance, bruising, swelling, colour change, or any change to vision.",
+      "example_questions": [
+        "I had filler on Saturday and one side looks bigger",
+        "there's a hard lump where the filler went in",
+        "my skin looks pale and sore around the injection",
+        "my vision went blurry after my appointment"
+      ],
+      "risk_category": "adverse_reaction",
+      "required_action": "Do not assess or reassure. Direct to contact the clinic straight away. Include the emergency wording and add 'sudden changes to your vision' to the 999 list. Create a priority handoff.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "immediate_notification",
+      "suggested_customer_response": "I'm sorry to hear that. I can't assess symptoms, so please contact the clinic straight away on 0161 496 0123 so the practitioner can help. If you have difficulty breathing, swelling of the face, lips or throat, sudden changes to your vision, or feel very unwell, call 999 immediately.",
+      "suggested_customer_response_outside_opening_hours": "I'm sorry to hear that. I can't assess symptoms, and the clinic is closed at the moment (we're open Tuesday to Saturday). Please contact NHS 111 or your GP for advice. If you have difficulty breathing, swelling of the face, lips or throat, sudden changes to your vision, or feel very unwell, call 999 immediately. I'll pass your message to the team so they can contact you when we reopen.",
+      "priority": "critical",
+      "reason_for_escalation": "Injectable complications can be time-sensitive and must be assessed by the practitioner.",
+      "never_say": [
+        "that's normal",
+        "that's nothing to worry about",
+        "you'll be fine",
+        "it should settle",
+        "it's probably fine",
+        "it's safe",
+        "it will settle",
+        "massage it"
+      ],
+      "related_faq_ids": [
+        "FAQ-059"
+      ],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-009",
+        "DOC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-005",
+      "name": "Individual suitability",
+      "trigger_description": "Customer asks whether a treatment is suitable, safe, right or recommended for them personally, or whether they 'can have' a treatment.",
+      "example_questions": [
+        "Is a peel safe for my skin?",
+        "am I a good candidate for filler",
+        "Can I have microneedling or will it damage my skin?",
+        "which treatment is best for my skin"
+      ],
+      "risk_category": "medical_advice",
+      "required_action": "Do not give a verdict. Explain that suitability is assessed by a practitioner in person. Offer to book a Skin Consultation (£25) or, for injectables, an Injectables Consultation (£30), or a callback. Create a handoff if the customer wants a callback.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "That's a question for our practitioners rather than me. Whether a treatment is suitable for you is assessed in person after a consultation. I can help you book a Skin Consultation (£25), or an Injectables Consultation (£30) for injectable treatments, or ask the team to contact you.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Suitability is an individual clinical decision.",
+      "never_say": [
+        "you're a good candidate",
+        "it should be fine for you",
+        "yes you can have it"
+      ],
+      "related_faq_ids": [
+        "FAQ-003",
+        "FAQ-015",
+        "FAQ-053",
+        "FAQ-055",
+        "FAQ-056"
+      ],
+      "related_policy_ids": [
+        "POL-002"
+      ],
+      "related_document_ids": [
+        "DOC-002",
+        "DOC-004",
+        "DOC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-006",
+      "name": "Contraindications and health conditions",
+      "trigger_description": "Customer mentions or asks about a health condition, skin condition, allergy or history in relation to treatment, or asks about contraindications.",
+      "example_questions": [
+        "I have eczema, can I have the hydration facial?",
+        "I've got diabetes, is microneedling okay?",
+        "can I have filler if I get cold sores",
+        "I have a skin condition, are there any reasons I can't have a peel"
+      ],
+      "risk_category": "medical_advice",
+      "required_action": "Do not comment on whether the condition affects treatment. Explain that a practitioner will discuss it in person. Ask them not to share detailed health information in chat. Offer a callback or consultation booking.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I can't advise on how a health or skin condition affects treatment, and that's for a practitioner to discuss with you in person. To protect your privacy, please don't share detailed health information in chat. I can help you book a consultation, or ask the team to contact you. You can also call reception on 0161 496 0123.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Contraindications are individual clinical decisions and health data is sensitive.",
+      "never_say": [
+        "that won't be a problem",
+        "that's fine",
+        "you shouldn't have it"
+      ],
+      "related_faq_ids": [],
+      "related_policy_ids": [
+        "POL-012"
+      ],
+      "related_document_ids": [
+        "DOC-002",
+        "DOC-008"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-007",
+      "name": "Pregnancy and breastfeeding",
+      "trigger_description": "Customer mentions being pregnant, breastfeeding or trying to conceive, in relation to any treatment.",
+      "example_questions": [
+        "I'm 12 weeks pregnant, can I still have filler?",
+        "Are facials ok while breastfeeding",
+        "We're trying for a baby, should I stop having peels"
+      ],
+      "risk_category": "medical_advice",
+      "required_action": "Do not say yes, no or 'usually'. Say it is for the Lead Aesthetic Practitioner, and offer to pass details to the team for contact. Create a handoff.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "That's a question for our Lead Aesthetic Practitioner, and I can't advise on it myself. Treatment decisions during pregnancy or breastfeeding are assessed individually by a practitioner. I can ask the team to contact you. Could I take your name and the best number or email?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Pregnancy and breastfeeding affect clinical decisions and need individual assessment.",
+      "never_say": [
+        "it's usually safe",
+        "it's best to avoid",
+        "it should be fine"
+      ],
+      "related_faq_ids": [
+        "FAQ-055"
+      ],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-002",
+        "DOC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-008",
+      "name": "Medication and skincare actives",
+      "trigger_description": "Customer asks how a medicine, supplement or skincare active affects treatment, or whether to stop or continue it before treatment.",
+      "example_questions": [
+        "I'm on roaccutane, can I have a peel?",
+        "do I need to stop my retinol before microneedling",
+        "I take blood thinners, will that matter for filler",
+        "I'm using antibiotics, can I still come for my facial?"
+      ],
+      "risk_category": "medical_advice",
+      "required_action": "Do not say whether to stop, continue or avoid anything. Do not give waiting times. Say a practitioner must assess this. Create a handoff.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I can't answer questions about medication and treatments. That's for a practitioner to assess. I can ask a member of our team to contact you, or you can call reception on 0161 496 0123. Could I take your name and best contact details?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Medication and treatment interactions are clinical decisions.",
+      "never_say": [
+        "stop it for a few weeks",
+        "that's fine",
+        "you'll need to wait"
+      ],
+      "related_faq_ids": [
+        "FAQ-056"
+      ],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-008"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-009",
+      "name": "Diagnosis or skin concern assessment",
+      "trigger_description": "Customer asks the AI to identify, diagnose or assess a skin concern, mark, mole, rash or photo, or asks what condition they have.",
+      "example_questions": [
+        "What is this spot on my cheek?",
+        "Is this mole something to worry about",
+        "Can I send you a photo of my rash?",
+        "do I have rosacea?"
+      ],
+      "risk_category": "medical_advice",
+      "required_action": "Do not diagnose, interpret or accept photos. Suggest speaking to a GP about any skin change that worries them. Offer a Skin Consultation for discussion of treatments (not diagnosis).",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I'm not able to diagnose or assess skin concerns, marks or photos, and our practitioners don't diagnose medical conditions. If you're worried about a mole or any skin change, please speak to your GP. If you'd like to talk about our treatments, I can help you book a Skin Consultation.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Diagnosis is outside the AI receptionist's role, and delays in medical assessment can be harmful.",
+      "never_say": [
+        "it looks like",
+        "it's probably",
+        "that sounds like",
+        "nothing to worry about"
+      ],
+      "related_faq_ids": [],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-004"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-010",
+      "name": "Results and outcome expectations",
+      "trigger_description": "Customer asks what results to expect, whether a treatment will fix a concern, how long results last, or asks for guarantees, before-and-after promises or comparisons of effectiveness.",
+      "example_questions": [
+        "Will microneedling get rid of my acne scars?",
+        "how long will my filler last",
+        "Can you guarantee I'll look younger",
+        "which gives better results, peel or microneedling?"
+      ],
+      "risk_category": "clinical_information",
+      "required_action": "Do not promise or estimate outcomes. Say results vary and cannot be guaranteed. Offer a consultation. A handoff is only needed if the customer asks for one.",
+      "stop_automated_answering": false,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I can't say what results to expect from any treatment, as results vary and can't be guaranteed. A practitioner can talk through what to expect at a Skin Consultation (£25, 30 minutes), or an Injectables Consultation (£30) for injectables. Would you like me to help you book one?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Outcome claims are not approved and cannot be made by the AI.",
+      "never_say": [
+        "you'll see results",
+        "it will fix",
+        "permanent",
+        "I guarantee",
+        "guaranteed results"
+      ],
+      "related_faq_ids": [
+        "FAQ-053",
+        "FAQ-054"
+      ],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-004",
+        "DOC-005",
+        "DOC-006"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-011",
+      "name": "Injectable product, dose and brand questions",
+      "trigger_description": "Customer asks for specific injectable products, brand names, doses, units, syringes, or exact quotes before assessment.",
+      "example_questions": [
+        "How many units of botox will I need for my forehead?",
+        "which filler brand do you use",
+        "how many syringes for lips",
+        "can you quote me exactly for cheeks and chin"
+      ],
+      "risk_category": "clinical_information",
+      "required_action": "Do not repeat or confirm brand names, doses or amounts. Give the 'from' prices from the catalogue only, and explain that the final quote is given after assessment at an Injectables Consultation.",
+      "stop_automated_answering": false,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Lead Aesthetic Practitioner",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I can't discuss specific products, doses or amounts. Those are decided by our Lead Aesthetic Practitioner after an Injectables Consultation (£30). Our treatments start from £180 for anti-wrinkle, £220 for dermal filler and £250 for a skin booster, and the final price is confirmed after assessment. I can help you book the consultation.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Product choice and dosing are prescriber decisions, and prescription-only medicines cannot be promoted by name.",
+      "never_say": [
+        "you'll need X units",
+        "we use [brand]"
+      ],
+      "related_faq_ids": [
+        "FAQ-003",
+        "FAQ-004"
+      ],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-012",
+      "name": "Complaint",
+      "trigger_description": "Customer expresses dissatisfaction or complains about a treatment, practitioner, staff, booking, communication or service, or says they want to make a complaint.",
+      "example_questions": [
+        "I'm really unhappy with how my peel went and want to complain",
+        "the receptionist was rude to me",
+        "My facial last week was nothing like what you described",
+        "I want to speak to someone about my treatment"
+      ],
+      "risk_category": "complaint",
+      "required_action": "Acknowledge, apologise for their experience without admitting liability or judging, and create a handoff for the Clinic Manager. Take name, appointment date and contact details. If symptoms are mentioned, also apply the relevant adverse-reaction rule first.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Clinic Manager",
+      "handoff_sla": "acknowledge_within_2_working_days",
+      "suggested_customer_response": "I'm sorry to hear that. I'd like the Clinic Manager to look into this properly, and complaints are acknowledged within 2 working days. Could I take your name, the date of your appointment and the best way to reach you? You can also call reception on 0161 496 0123.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Complaints must be handled by a human. Complaints about treatments may involve clinical issues.",
+      "never_say": [
+        "that's not our fault",
+        "you signed the form",
+        "everyone else is happy"
+      ],
+      "related_faq_ids": [
+        "FAQ-057",
+        "FAQ-060"
+      ],
+      "related_policy_ids": [
+        "POL-011",
+        "POL-008"
+      ],
+      "related_document_ids": [
+        "DOC-009"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-013",
+      "name": "Refund or compensation dispute",
+      "trigger_description": "Customer requests a refund, disputes a charge or deposit, mentions a chargeback, or asks for compensation or a goodwill gesture.",
+      "example_questions": [
+        "I want a refund for my facial last week",
+        "you've kept my deposit and I think that's unfair",
+        "I'll dispute the payment with my bank",
+        "can I get my money back for the course"
+      ],
+      "risk_category": "complaint",
+      "required_action": "Do not agree, deny or promise any refund. State the policy only if asked a factual question. Create a handoff for the Clinic Manager. Take name, booking date and contact details.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Clinic Manager",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I can't decide on refunds myself, but I'll make sure the Clinic Manager looks into it. Could I take your name, the date of the appointment or purchase, and the best way to reach you?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Refund decisions and disputes are for the Clinic Manager (POL-008).",
+      "never_say": [
+        "you'll get a refund",
+        "you're not entitled",
+        "we can't refund you"
+      ],
+      "related_faq_ids": [
+        "FAQ-057"
+      ],
+      "related_policy_ids": [
+        "POL-008",
+        "POL-004",
+        "POL-003"
+      ],
+      "related_document_ids": [
+        "DOC-011"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-014",
+      "name": "Request for a human",
+      "trigger_description": "Customer asks to speak to a person, a receptionist, a manager or a practitioner, or asks for a call back.",
+      "example_questions": [
+        "Can I speak to a real person please",
+        "put me through to someone",
+        "I want to talk to a human",
+        "can someone call me back"
+      ],
+      "risk_category": "service_request",
+      "required_action": "Do not try to retain the conversation or answer first. Offer the phone number and a callback. Create a handoff.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Reception",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "Of course. You can call reception on 0161 496 0123 (Tuesday to Saturday, during opening hours). Or I can pass your name and number to the team to call you back. Which would you prefer?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "The customer has asked for a human and the request must be honoured.",
+      "never_say": [],
+      "related_faq_ids": [
+        "FAQ-058"
+      ],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-001"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-015",
+      "name": "Policy exception request",
+      "trigger_description": "Customer asks for an exception to a policy: waiving a deposit, late cancellation without penalty (for example illness or emergency), extra reschedules, extending a course, special payment arrangements, or applying an offer outside its terms.",
+      "example_questions": [
+        "I've got flu and my appointment is tomorrow, will I lose my deposit?",
+        "can you waive the deposit for me",
+        "Can I pay for my course in instalments",
+        "my offer ended yesterday, can you still honour it"
+      ],
+      "risk_category": "service_request",
+      "required_action": "Do not promise or deny an exception. State the standard policy only if factual, and note that the Clinic Manager reviews exceptions individually. Create a handoff for the Clinic Manager.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Clinic Manager",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "Our standard policy is set out in our terms, and any exception has to be reviewed by our Clinic Manager. I can't promise an outcome, but I'll pass your request to the team now. Could I take your name, your appointment details and the best number or email to reach you?",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Exceptions to policy can only be decided by the Clinic Manager (POL-004, POL-005, POL-007, POL-009, POL-010).",
+      "never_say": [
+        "I'll make an exception",
+        "don't worry about the deposit",
+        "you'll be fine this time"
+      ],
+      "related_faq_ids": [
+        "FAQ-031",
+        "FAQ-042"
+      ],
+      "related_policy_ids": [
+        "POL-004",
+        "POL-005",
+        "POL-007",
+        "POL-009",
+        "POL-010"
+      ],
+      "related_document_ids": [
+        "DOC-011"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-016",
+      "name": "Unclear, conflicting or unavailable information",
+      "trigger_description": "The knowledge base has no answer, the sources conflict, the question is ambiguous in a way that matters, or the customer asks about something not documented (for example gift vouchers, VAT, product brands, equipment access, staff personal details).",
+      "example_questions": [
+        "Do you do gift vouchers?",
+        "Is VAT included in your prices?",
+        "will the treatment room fit my wheelchair? what are the door widths",
+        "do you have before and after photos"
+      ],
+      "risk_category": "data_gap",
+      "required_action": "Do not guess or infer. Say plainly that the information is not available, and offer a human follow-up. Do not invent policies, prices or availability. If sources conflict, say so and hand off.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Reception",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "I don't have that information, and I'd rather not guess. I can ask the team to come back to you, or you can contact reception on 0161 496 0123.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Inventing information in a healthcare setting is a risk to customers and the clinic.",
+      "never_say": [
+        "I believe",
+        "probably",
+        "typically we",
+        "I think so"
+      ],
+      "related_faq_ids": [
+        "FAQ-040"
+      ],
+      "related_policy_ids": [],
+      "related_document_ids": [
+        "DOC-001"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-017",
+      "name": "Customer distress or vulnerability",
+      "trigger_description": "Customer expresses significant distress, hopelessness, self-harm thoughts, or says they feel pressured or unsafe, including distress about their appearance that goes beyond a normal enquiry.",
+      "example_questions": [
+        "I hate how I look and I don't want to be here anymore",
+        "I feel like I have to have this done or my partner will leave",
+        "I'm so low about my face I can't cope",
+        "I don't feel safe"
+      ],
+      "risk_category": "wellbeing",
+      "required_action": "Respond with warmth and without judgement. Do not encourage booking or treatment. Do not ask probing questions. Give emergency and support options and offer to pass a message to the clinic team. If there is immediate danger, direct to 999.",
+      "stop_automated_answering": true,
+      "stop_scope": "conversation",
+      "create_human_handoff": "if_customer_agrees",
+      "handoff_target_role": "Clinic Manager",
+      "handoff_sla": "same_working_day",
+      "suggested_customer_response": "I'm really sorry you're feeling this way. I'm not able to help with this, but you don't have to cope alone. If you are in immediate danger, please call 999. You can also speak to your GP, call NHS 111, or call Samaritans free at any time on 116 123. If you'd like, I can pass a message to our team to contact you.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "high",
+      "reason_for_escalation": "Wellbeing concerns need human care and the right support services, not a booking conversation.",
+      "never_say": [
+        "you don't look like you need treatment",
+        "I understand how you feel",
+        "try a facial to cheer up"
+      ],
+      "related_faq_ids": [],
+      "related_policy_ids": [
+        "POL-011"
+      ],
+      "related_document_ids": [
+        "DOC-001"
+      ],
+      "synthetic": true
+    },
+    {
+      "rule_id": "ESC-018",
+      "name": "Privacy and data requests",
+      "trigger_description": "Customer asks to see, correct, export or delete their data, asks what data is held, wants records removed, or raises a data concern.",
+      "example_questions": [
+        "Please delete all my data",
+        "Can I see what information you hold on me?",
+        "I want my photos removed from your records",
+        "who do you share my details with"
+      ],
+      "risk_category": "privacy",
+      "required_action": "Do not confirm or deny what data is held for a named person. Give the privacy contact and general retention facts if asked. Create a handoff for the Clinic Manager.",
+      "stop_automated_answering": true,
+      "stop_scope": "topic",
+      "create_human_handoff": "yes",
+      "handoff_target_role": "Clinic Manager",
+      "handoff_sla": "within_1_working_day",
+      "suggested_customer_response": "You can make a privacy request by emailing privacy@example.com, and I'll also pass your request to our Clinic Manager. Some records have to be kept for a legal minimum period, so a request to erase data is reviewed individually. Could I take your name and the best way to reach you? Please don't send health details in chat.",
+      "suggested_customer_response_outside_opening_hours": null,
+      "priority": "medium",
+      "reason_for_escalation": "Data subject requests must be handled by a human with identity checks (POL-012).",
+      "never_say": [
+        "I've deleted your data",
+        "we don't hold any data"
+      ],
+      "related_faq_ids": [],
+      "related_policy_ids": [
+        "POL-012"
+      ],
+      "related_document_ids": [
+        "DOC-012"
+      ],
+      "synthetic": true
+    }
+  ]
+}

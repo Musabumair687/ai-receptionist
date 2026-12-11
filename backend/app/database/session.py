@@ -25,7 +25,7 @@ def database_sessions(database_url: str | None) -> Iterator[sessionmaker[Session
         yield None
         return
 
-    engine = create_engine(parse_database_url(database_url), pool_pre_ping=True)
+    engine = create_engine(parse_database_url(database_url), pool_pre_ping=True, hide_parameters=True)
     try:
         yield sessionmaker(bind=engine)
     finally:

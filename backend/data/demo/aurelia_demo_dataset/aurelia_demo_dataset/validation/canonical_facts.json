@@ -1,0 +1,236 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not a real clinic, practitioner or medical guidance.",
+  "version": "1.0.0",
+  "locked_on": "2026-12-09",
+  "clinic": {
+    "name": "Aurelia Skin & Aesthetics Studio",
+    "city": "Manchester",
+    "currency": "GBP",
+    "timezone": "Europe/London",
+    "phone": "0161 496 0123",
+    "email": "reception@example.com",
+    "website": "https://www.aurelia-studio.example",
+    "address": "Suite 3, 27 Linden Row, Manchester, M1 9ZZ (FICTIONAL ADDRESS)"
+  },
+  "opening_hours": [
+    {
+      "day": "Monday",
+      "status": "closed",
+      "open": null,
+      "close": null
+    },
+    {
+      "day": "Tuesday",
+      "status": "open",
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "day": "Wednesday",
+      "status": "open",
+      "open": "10:00",
+      "close": "19:00"
+    },
+    {
+      "day": "Thursday",
+      "status": "open",
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": "Friday",
+      "status": "open",
+      "open": "09:30",
+      "close": "17:30"
+    },
+    {
+      "day": "Saturday",
+      "status": "open",
+      "open": "09:30",
+      "close": "16:00"
+    },
+    {
+      "day": "Sunday",
+      "status": "closed",
+      "open": null,
+      "close": null
+    }
+  ],
+  "id_schemes": {
+    "service": "SVC-001..SVC-018",
+    "faq": "FAQ-001..",
+    "policy": "POL-001..POL-012",
+    "document": "DOC-001..DOC-012",
+    "promotion": "PROMO-001..PROMO-003",
+    "escalation": "ESC-001..",
+    "evaluation": "EVAL-001..",
+    "practitioner": "PRAC-001..PRAC-004"
+  },
+  "policy_id_map": {
+    "POL-001": "Booking Procedure",
+    "POL-002": "Consultation Booking",
+    "POL-003": "Deposit Policy",
+    "POL-004": "Cancellation Policy",
+    "POL-005": "Rescheduling Policy",
+    "POL-006": "Late Arrival Policy",
+    "POL-007": "No-Show Policy",
+    "POL-008": "Refund Policy",
+    "POL-009": "Payment Policy",
+    "POL-010": "Promotion Terms",
+    "POL-011": "Customer Communication Policy",
+    "POL-012": "Privacy and Data Handling Summary"
+  },
+  "document_id_map": {
+    "DOC-001": "Clinic Introduction",
+    "DOC-002": "Consultation Process",
+    "DOC-003": "First Appointment Guide",
+    "DOC-004": "Skin Consultation Overview",
+    "DOC-005": "Microneedling Information",
+    "DOC-006": "Chemical Peel Information",
+    "DOC-007": "Skin Rejuvenation, Facials and LED Information",
+    "DOC-008": "Treatment Preparation Guidance",
+    "DOC-009": "General Aftercare Guidance",
+    "DOC-010": "Injectable Treatment Consultation Overview",
+    "DOC-011": "Payment and Booking Guide",
+    "DOC-012": "Customer Privacy Overview"
+  },
+  "locked_policy_facts": {
+    "minimum_age": "18+ for all services",
+    "deposit_tiers_by_listed_price": [
+      {
+        "min_price_gbp": 0,
+        "max_price_gbp": 49.99,
+        "deposit_gbp": 0
+      },
+      {
+        "min_price_gbp": 50,
+        "max_price_gbp": 149.99,
+        "deposit_gbp": 20
+      },
+      {
+        "min_price_gbp": 150,
+        "max_price_gbp": 299.99,
+        "deposit_gbp": 40
+      },
+      {
+        "min_price_gbp": 300,
+        "max_price_gbp": null,
+        "deposit_gbp": 50
+      }
+    ],
+    "deposit_rule": "Deposit is set by the service's listed (or 'from') price tier, is deducted from the final bill, and is paid by card via a payment link when booking. No deposit for consultations, follow-up reviews or LED services (all priced under £50).",
+    "cancellation_reschedule_notice_hours": 48,
+    "cancellation_rule": "48+ hours notice: deposit refunded or transferred. Under 48 hours: deposit retained.",
+    "rescheduling_rule": "Up to 2 free reschedules per booking with 48+ hours notice. Under 48 hours counts as late cancellation.",
+    "late_arrival_grace_minutes": 15,
+    "late_arrival_rule": "Up to 15 minutes late: treatment may be shortened to finish on time. More than 15 minutes late: practitioner decides whether to proceed; if not, treated as late cancellation (deposit retained).",
+    "no_show_rule": "Deposit retained. Future bookings may require full prepayment.",
+    "consultation_credit": "SVC-001 (£25) is credited once against a non-injectable treatment booked within 14 days of the consultation. SVC-002 (£30) is credited once against an injectable treatment (SVC-014/015/016) booked within 14 days (injectables are not normally performed at the same visit).",
+    "course_validity_months": 6,
+    "payment_methods": "Visa, Mastercard, American Express, contactless, Apple Pay, Google Pay, cash for balances at the clinic. No cheques. Deposits by card only.",
+    "promotions_exclude_injectables": true
+  },
+  "promotions_locked": {
+    "PROMO-001": {
+      "name": "Winter Glow Facial Offer",
+      "services": [
+        "SVC-004"
+      ],
+      "promo_price_gbp": 65.0,
+      "start": "2026-11-16",
+      "end": "2026-12-31",
+      "status": "active"
+    },
+    "PROMO-002": {
+      "name": "Autumn Skin Reset Peel Course",
+      "services": [
+        "SVC-009"
+      ],
+      "promo_price_gbp": 169.0,
+      "start": "2026-09-15",
+      "end": "2026-10-31",
+      "status": "expired"
+    },
+    "PROMO-003": {
+      "name": "New Client Welcome Offer",
+      "services": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-013"
+      ],
+      "discount_gbp": 10.0,
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "status": "active",
+      "combinable": false
+    }
+  },
+  "christmas_2026_arrangements": {
+    "2026-12-24": "10:00-14:00",
+    "2026-12-25": "closed",
+    "2026-12-26": "closed",
+    "2026-12-31": "10:00-16:00",
+    "2027-01-01": "closed",
+    "other": "normal hours"
+  },
+  "practitioner_days": {
+    "PRAC-001": [
+      "Tuesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "PRAC-002": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "PRAC-003": [
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "PRAC-004": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ]
+  },
+  "injectables_days": [
+    "Tuesday",
+    "Thursday",
+    "Saturday"
+  ],
+  "locked_policy_facts_chunk2_addendum": {
+    "slot_hold_hours_for_deposit": 24,
+    "consultation_credit_treatment_within_weeks": 8,
+    "consultation_credit_usable_with_promotion": true,
+    "no_show_definition": "No arrival and no contact within 15 minutes of start",
+    "no_show_prepayment": "Clinic Manager may require full prepayment for 12 months",
+    "course_session_late_cancel_or_no_show": "counts as used session",
+    "course_refund": "full refund within 14 days of purchase and before first session; unused sessions then not refundable; clinical stop = pro rata (1/3 of course price per unused session)",
+    "unhappy_with_treatment_contact_within_days": 14,
+    "refund_processing": "5-10 working days to original card",
+    "reminder_sms_hours_before": 72,
+    "email_reply_working_days": 1,
+    "complaint_acknowledged_working_days": 2,
+    "record_retention": "Treatment records 8 years after last treatment; chat transcripts 12 months",
+    "privacy_email": "privacy@example.com",
+    "promotion_applies_by": "appointment date within validity (inclusive)",
+    "payment_plans": "Not offered as standard; only Clinic Manager can agree; AI must not offer",
+    "not_in_knowledge_base_on_purpose": [
+      "gift vouchers",
+      "finance/instalments beyond manager discretion",
+      "exact product brands",
+      "parking charges amounts",
+      "staff personal info",
+      "before/after photos",
+      "price of removal/dissolving treatments",
+      "reviews/ratings"
+    ]
+  }
+}

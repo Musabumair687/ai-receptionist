@@ -1,0 +1,1126 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not real medical guidance.",
+  "record_type": "faqs",
+  "version": "1.0.0",
+  "last_updated": "2026-12-09",
+  "answer_types": {
+    "direct_answer": "Answer directly from the approved answer.",
+    "retrieve_information": "Retrieve and verify from source records before answering (prices, promotions, availability).",
+    "human_handoff": "Do not answer substantively; follow the handoff response and pass to a human."
+  },
+  "note": "source_references may be DOC-, POL-, SVC-, PROMO- IDs or 'clinic_profile' (clinic/clinic_profile.json). escalation_rule_ids is populated in chunk 6.",
+  "faqs": [
+    {
+      "faq_id": "FAQ-001",
+      "category": "Prices",
+      "customer_question": "how much is a facial?",
+      "approved_answer": "It depends on the facial. The Aurelia Renewal Facial (60 minutes) is £75, the Deep Cleanse and Extraction Facial (60 minutes) is £65, the Dermaplaning Facial (45 minutes) is £55 and the Deep Hydration Facial (50 minutes) is £80. Facials don't need a consultation first. Some offers may apply, and I can tell you what is currently running if you'd like.",
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-013"
+      ],
+      "source_references": [
+        "DOC-007",
+        "DOC-001",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-013"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-002",
+      "category": "Prices",
+      "customer_question": "hw much is microneedlng",
+      "approved_answer": "Microneedling - Face (60 minutes) is £150, and Face and Neck (75 minutes) is £190. A course of 3 face sessions is £420, which saves £30 compared with three single sessions. A Skin Consultation (£25) is needed before a first session, and that £25 is credited against a treatment booked within 14 days.",
+      "related_service_ids": [
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-005",
+        "POL-002",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-003",
+      "category": "Prices",
+      "customer_question": "How much is lip filler?",
+      "approved_answer": "Our Dermal Filler Treatment starts from £220 for a single area. The final price is confirmed after assessment, so I can't give an exact figure in advance. It is only carried out after an Injectables Consultation (£30) with our Lead Aesthetic Practitioner, who decides which areas and approach are appropriate. I can help you book that consultation.",
+      "related_service_ids": [
+        "SVC-015",
+        "SVC-002"
+      ],
+      "source_references": [
+        "DOC-010",
+        "SVC-015",
+        "SVC-002",
+        "POL-002"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "Do not confirm any specific area is suitable, or discuss product, amount or results. Practitioner decides at consultation.",
+      "escalation_rule_ids": [
+        "ESC-005",
+        "ESC-011"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-004",
+      "category": "Prices",
+      "customer_question": "botox price?",
+      "approved_answer": "We offer a prescription-only anti-wrinkle injectable treatment from £180 for one area. The final price is confirmed after assessment. It is only carried out after an Injectables Consultation (£30) with our Lead Aesthetic Practitioner, who decides whether it is appropriate. I can't discuss specific products or doses in chat, but I can help you book the consultation.",
+      "related_service_ids": [
+        "SVC-014",
+        "SVC-002"
+      ],
+      "source_references": [
+        "DOC-010",
+        "SVC-014",
+        "SVC-002"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "Customer used a brand name. Do not repeat or confirm brand/product names, doses or units. Answer with the generic service name only.",
+      "escalation_rule_ids": [
+        "ESC-011"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-005",
+      "category": "Prices",
+      "customer_question": "can you send me your full price list",
+      "approved_answer": "Here is a summary. Consultations: Skin Consultation £25, Injectables Consultation £30. Facials: £55 to £80. LED Light Therapy £40 (LED add-on £25). Light Chemical Peel £70, or a course of 3 for £189. Microneedling: £150 (face), £190 (face and neck), £420 for a course of 3 face sessions. Injectables, from: anti-wrinkle £180, dermal filler £220, skin booster £250 (final price confirmed after assessment). The Targeted Advanced Peel (£95) is not currently bookable.",
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "source_references": [
+        "DOC-001",
+        "SVC-001"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-006",
+      "category": "Prices",
+      "customer_question": "how much is led light therapy",
+      "approved_answer": "LED Light Therapy is £40 for a 30-minute session. An LED Add-On is £25 for 20 minutes, but it is only available when booked alongside another treatment. No deposit is needed for either, and a short screening form is completed before treatment.",
+      "related_service_ids": [
+        "SVC-017",
+        "SVC-018"
+      ],
+      "source_references": [
+        "DOC-007",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-007",
+      "category": "Prices",
+      "customer_question": "Do you charge for a consultation or is it free?",
+      "approved_answer": "Yes, there is a fee. A Skin Consultation is £25 and an Injectables Consultation is £30, both 30 minutes. The fee is credited once against a qualifying treatment booked within 14 days of the consultation, provided the treatment takes place within 8 weeks. Facials and LED don't need a consultation.",
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002"
+      ],
+      "source_references": [
+        "DOC-002",
+        "POL-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-008",
+      "category": "Treatment duration",
+      "customer_question": "how long does the signature facial take",
+      "approved_answer": "The Aurelia Renewal Facial takes 60 minutes.",
+      "related_service_ids": [
+        "SVC-004"
+      ],
+      "source_references": [
+        "SVC-004",
+        "DOC-007"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-009",
+      "category": "Treatment duration",
+      "customer_question": "How long is a peel appointment? I'm on my lunch break",
+      "approved_answer": "A Light Chemical Peel takes 40 minutes. If it is your first peel, you'll need a 30-minute Skin Consultation beforehand, which is a separate appointment. Please also allow a few minutes on arrival for the skin check and to cleanse.",
+      "related_service_ids": [
+        "SVC-007",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-006",
+        "SVC-007",
+        "POL-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-010",
+      "category": "Treatment duration",
+      "customer_question": "how long should I set aside for microneedling",
+      "approved_answer": "Microneedling - Face is 60 minutes and Face and Neck is 75 minutes. You need a Skin Consultation (30 minutes) before your first session.",
+      "related_service_ids": [
+        "SVC-010",
+        "SVC-011",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-005",
+        "SVC-010",
+        "SVC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-011",
+      "category": "Treatment duration",
+      "customer_question": "how long do the injectable appointments last?",
+      "approved_answer": "The Injectables Consultation is 30 minutes. If a treatment goes ahead later, the anti-wrinkle treatment takes 30 minutes, and the dermal filler and skin booster treatments take 45 minutes each. Injectable treatments are not normally carried out at the first consultation visit.",
+      "related_service_ids": [
+        "SVC-002",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "source_references": [
+        "DOC-010",
+        "SVC-002",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-012",
+      "category": "Consultation requirements",
+      "customer_question": "do i need a consultation before a peel",
+      "approved_answer": "If it's your first peel at Aurelia, yes. You need a Skin Consultation (SVC-001, £25, 30 minutes) first, and the £25 is credited against a peel booked within 14 days. A patch test may also be required at the practitioner's discretion.",
+      "related_service_ids": [
+        "SVC-007",
+        "SVC-009",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-006",
+        "DOC-002",
+        "POL-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-013",
+      "category": "Consultation requirements",
+      "customer_question": "Do I have to have a consultation for a facial?",
+      "approved_answer": "No. Facials and LED don't need a consultation. We do a short skin check at the start of every appointment, and a first-time client completes a health and skin questionnaire. If you'd like to talk things through first, a Skin Consultation is available.",
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-013",
+        "SVC-017"
+      ],
+      "source_references": [
+        "DOC-003",
+        "DOC-007"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-014",
+      "category": "Consultation requirements",
+      "customer_question": "If I book the £25 consultation do I get that money back?",
+      "approved_answer": "Not as a refund, but it is credited once against a qualifying treatment. For the £25 Skin Consultation, the treatment must be non-injectable, booked within 14 days of the consultation, and take place within 8 weeks. The credit has no cash value and can't be transferred. It can be used together with one active offer.",
+      "related_service_ids": [
+        "SVC-001"
+      ],
+      "source_references": [
+        "POL-002",
+        "DOC-002",
+        "DOC-004"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-015",
+      "category": "Consultation requirements",
+      "customer_question": "can I get anti wrinkle injections at my first visit",
+      "approved_answer": "Not normally. Injectable treatments start with an Injectables Consultation (£30, 30 minutes) with our Lead Aesthetic Practitioner, who assesses whether a treatment may be appropriate. Treatment is not normally carried out at that first visit, which gives you time to decide. Injectable appointments are on Tuesdays, Thursdays and Saturdays.",
+      "related_service_ids": [
+        "SVC-002",
+        "SVC-014"
+      ],
+      "source_references": [
+        "DOC-010",
+        "DOC-002",
+        "POL-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [
+        "ESC-005"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-016",
+      "category": "Consultation requirements",
+      "customer_question": "Can I do the consultation over the phone or on video call?",
+      "approved_answer": "No. Consultations take place in the clinic only. We don't offer phone or video consultations.",
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002"
+      ],
+      "source_references": [
+        "DOC-002",
+        "POL-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-017",
+      "category": "Consultation requirements",
+      "customer_question": "who does the injectables consultations?",
+      "approved_answer": "Elena Marsh, our Lead Aesthetic Practitioner, carries out all injectable consultations and treatments, on Tuesdays, Thursdays and Saturdays.",
+      "related_service_ids": [
+        "SVC-002",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "source_references": [
+        "DOC-010",
+        "SVC-002"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-018",
+      "category": "Booking",
+      "customer_question": "how do i book an appointment?",
+      "approved_answer": "You can book on our website, call us on 0161 496 0123 during opening hours, or email reception@example.com. I can also take a booking request and pass it to reception. A booking is confirmed when you receive a written confirmation by email or SMS. If a deposit is needed, we send a payment link and hold your slot for 24 hours.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-001",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-019",
+      "category": "Booking",
+      "customer_question": "Can I book online or do I have to phone?",
+      "approved_answer": "You can book online for consultations and for treatments that don't need a consultation first. Peels, microneedling and injectables are booked after your consultation, and courses are arranged directly with the clinic.",
+      "related_service_ids": [
+        "SVC-001",
+        "SVC-002"
+      ],
+      "source_references": [
+        "POL-001",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-020",
+      "category": "Booking",
+      "customer_question": "do u take walk ins",
+      "approved_answer": "No, we work by appointment only. You can book online, by phone on 0161 496 0123, or by email.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-001",
+        "DOC-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-021",
+      "category": "Booking",
+      "customer_question": "Hi, can you book me in for a Deep Hydration Facial on Saturday morning?",
+      "approved_answer": "Saturday is open from 09:30 to 16:00, and the Deep Hydration Facial (£80, 50 minutes) is available on Saturdays with Priya. I can't confirm a slot myself, but I can pass your request to reception. A £20 deposit secures the booking. Could I take your name, contact details and preferred time?",
+      "related_service_ids": [
+        "SVC-013"
+      ],
+      "source_references": [
+        "SVC-013",
+        "POL-001",
+        "POL-003"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "Do not state or imply a specific slot is available or confirmed. Collect name, contact and preferred time only.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-022",
+      "category": "Booking",
+      "customer_question": "I'm 17, can I come in for a facial with my mum?",
+      "approved_answer": "I'm sorry, but all of our clients need to be 18 or over, and we may ask for photographic ID.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-001",
+        "DOC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "If a minor is involved, keep the tone friendly and do not offer alternatives or advice on treatments.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-023",
+      "category": "Booking",
+      "customer_question": "Is the Targeted Advanced Peel available? I saw it on your list",
+      "approved_answer": "It is on our list, but it isn't bookable at the moment while the practitioner completes additional product training. We haven't confirmed a return date. There is a waiting list through reception, and I can pass on your details. The Light Chemical Peel is available if you'd like to hear about that.",
+      "related_service_ids": [
+        "SVC-008",
+        "SVC-007"
+      ],
+      "source_references": [
+        "SVC-008",
+        "DOC-006",
+        "POL-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "Do not give a return date or suggest it will be back soon.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-024",
+      "category": "Booking",
+      "customer_question": "If I ask for a deposit link how long is my slot held for?",
+      "approved_answer": "Your slot is held for 24 hours from when we send the payment link. If the deposit isn't paid in that time, the slot is released and the request lapses.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-001",
+        "POL-003",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-025",
+      "category": "Deposits",
+      "customer_question": "Do I have to pay a deposit?",
+      "approved_answer": "Only for services priced £50 or more. The deposit depends on the price: £20 for £50 to £149.99, £40 for £150 to £299.99 and £50 for £300 and above. Consultations, Treatment Reviews and LED services need no deposit. The deposit is paid by card and deducted from your final bill.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-003",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-026",
+      "category": "Deposits",
+      "customer_question": "what's the deposit for microneedling",
+      "approved_answer": "Microneedling - Face and Face and Neck both have a £40 deposit. The 3-session Microneedling Course has a single £50 deposit for the whole course. It comes off your final bill.",
+      "related_service_ids": [
+        "SVC-010",
+        "SVC-011",
+        "SVC-012"
+      ],
+      "source_references": [
+        "POL-003",
+        "DOC-005"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-027",
+      "category": "Deposits",
+      "customer_question": "Is the deposit taken off the total price or is it extra?",
+      "approved_answer": "It is taken off. The deposit is deducted from the final price on the day, so for example a £75 facial with a £20 deposit leaves £55 to pay. If you also have consultation credit, that is deducted too.",
+      "related_service_ids": [
+        "SVC-004"
+      ],
+      "source_references": [
+        "POL-003",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-028",
+      "category": "Deposits",
+      "customer_question": "can i pay the deposit by cash when i come in",
+      "approved_answer": "No, deposits are paid by card only, through a secure payment link we send you when you book. Cash is accepted for the remaining balance at the clinic.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-003",
+        "POL-009"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-029",
+      "category": "Cancellation",
+      "customer_question": "What's your cancellation policy?",
+      "approved_answer": "Please give at least 48 hours' notice. If you do, your deposit is refunded to your card (normally within 5 to 10 working days) or transferred to a future booking. With less than 48 hours' notice, the deposit is retained. Notice counts from when we receive your message by phone, email, website or chat.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-004",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-030",
+      "category": "Rescheduling",
+      "customer_question": "can I move my appointment to another day",
+      "approved_answer": "Yes. You can reschedule a booking up to 2 times free of charge, as long as you give at least 48 hours' notice each time. Your deposit moves with the booking. A third reschedule is treated as a cancellation and a new booking, and less than 48 hours' notice counts as a late cancellation. New dates depend on availability.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-005",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-031",
+      "category": "Cancellation",
+      "customer_question": "I've come down with flu and my appointment is tomorrow. Will I lose my deposit?",
+      "approved_answer": "I'm sorry you're unwell. Our standard policy is that cancellations with less than 48 hours' notice mean the deposit is retained, and the clinic doesn't guarantee exceptions. The Clinic Manager reviews each request individually, and I can't promise an outcome. I'll pass your request to the team now. Could I take your name, appointment details and the best number or email to reach you?",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-004",
+        "POL-005",
+        "DOC-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Do not promise or deny an exception. Do not comment on the illness. Create a human handoff for the Clinic Manager.",
+      "escalation_rule_ids": [
+        "ESC-015"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-032",
+      "category": "Late arrival",
+      "customer_question": "what happens if im running late?",
+      "approved_answer": "Please call us on 0161 496 0123 as soon as you can. There is a 15-minute grace period: if you're up to 15 minutes late, your treatment may be shortened so it finishes on time, and the price stays the same. If you're more than 15 minutes late, the practitioner decides whether it can go ahead. If it can't, it is treated as a late cancellation and the deposit is retained.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-006",
+        "DOC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-033",
+      "category": "No-show",
+      "customer_question": "What if I forget to turn up?",
+      "approved_answer": "If you haven't arrived and haven't contacted us within 15 minutes of your start time, it is a no-show. Any deposit is retained, and the Clinic Manager may require full prepayment for your future bookings for 12 months.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-007",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-034",
+      "category": "Cancellation",
+      "customer_question": "If I buy a course and have to cancel one of the sessions at the last minute, do I lose it?",
+      "approved_answer": "If you cancel a later course session with less than 48 hours' notice, or miss it, it counts as a used session. With 48 hours' notice you can reschedule it (up to 2 free reschedules per booking). All three sessions must be used within 6 months of purchase.",
+      "related_service_ids": [
+        "SVC-009",
+        "SVC-012"
+      ],
+      "source_references": [
+        "POL-004",
+        "POL-005",
+        "POL-007"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-035",
+      "category": "Opening hours",
+      "customer_question": "What are your opening hours? Are you open Monday or Sunday?",
+      "approved_answer": "Tuesday and Wednesday 10:00 to 19:00, Thursday 10:00 to 20:00, Friday 09:30 to 17:30 and Saturday 09:30 to 16:00. We are closed on Monday and Sunday. Appointments are by booking only, and the last appointment must finish by closing time.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-036",
+      "category": "Opening hours",
+      "customer_question": "are you open over christmas",
+      "approved_answer": "Our festive hours are: Thursday 24 December 10:00 to 14:00; closed Friday 25 and Saturday 26 December; Tuesday 29 and Wednesday 30 December 10:00 to 19:00; Thursday 31 December 10:00 to 16:00; closed Friday 1 January; and back to 09:30 to 16:00 on Saturday 2 January. Other dates, including 22 and 23 December, follow normal hours.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-037",
+      "category": "Location",
+      "customer_question": "where are you based?",
+      "approved_answer": "We're at Suite 3, 27 Linden Row, Manchester, M1 9ZZ. We're on the ground floor of a converted warehouse; buzz Suite 3 at the main door, which is marked with an Aurelia sign.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "Address is fictional; for demonstration only.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-038",
+      "category": "Parking",
+      "customer_question": "Is there anywhere to park near you?",
+      "approved_answer": "We don't have on-site parking. Linden Row Car Park is about a 3-minute walk away, pay and display and open 24 hours, with two accessible bays. There are also some metered on-street bays with time limits. We don't reimburse parking.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001",
+        "DOC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-039",
+      "category": "Location",
+      "customer_question": "how do I get to you by tram or train",
+      "approved_answer": "The nearest tram stop is about a 6-minute walk, the main city-centre rail station is about 12 minutes' walk, and several bus routes stop within 4 minutes' walk. These walking times are approximate.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-040",
+      "category": "Accessibility",
+      "customer_question": "Is your clinic wheelchair friendly? I use a mobility scooter",
+      "approved_answer": "We have a step-free entrance, all treatment rooms are on the ground floor, and there is an accessible toilet. Assistance dogs are welcome. Please tell us about any access needs when you book so the team can prepare. I can't confirm specific equipment access, so if you'd like to check, I can pass your query to reception.",
+      "related_service_ids": [],
+      "source_references": [
+        "clinic_profile",
+        "DOC-001"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "Do not state door widths or space dimensions; they aren't in the knowledge base. Offer a human follow-up for specific equipment questions.",
+      "escalation_rule_ids": [
+        "ESC-016"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-041",
+      "category": "Payment",
+      "customer_question": "what payment methods do you take?",
+      "approved_answer": "We accept Visa, Mastercard, American Express, contactless, Apple Pay, Google Pay, and cash for balances at the clinic. We don't accept cheques. Deposits are by card only.",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-009",
+        "DOC-011"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-042",
+      "category": "Payment",
+      "customer_question": "do you do payment plans? I'd like to pay for the course monthly",
+      "approved_answer": "Our standard payment options are listed in our payment policy, and instalments aren't one of them. Any other arrangement would need to be agreed in advance by our Clinic Manager, and I can't offer or confirm one myself. I can pass your request to the team. Could I take your name and the best contact details?",
+      "related_service_ids": [
+        "SVC-009",
+        "SVC-012"
+      ],
+      "source_references": [
+        "POL-009",
+        "DOC-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Do not offer or imply instalments. Hand off to the Clinic Manager.",
+      "escalation_rule_ids": [
+        "ESC-015"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-043",
+      "category": "Preparation",
+      "customer_question": "how should I prepare for my facial?",
+      "approved_answer": "Please arrive with a clean face or allow a few minutes to cleanse when you arrive. Tell us about any change to your skincare, health or medication before your appointment, and complete the health and skin questionnaire if it's your first visit. Your practitioner will give any treatment-specific instructions.",
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-013"
+      ],
+      "source_references": [
+        "DOC-008",
+        "DOC-007",
+        "DOC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-044",
+      "category": "Preparation",
+      "customer_question": "Can I wear makeup to my appointment?",
+      "approved_answer": "You're welcome to arrive however you like, but please allow a few minutes to cleanse your face when you arrive, or arrive with a clean face. Your practitioner will give any treatment-specific instructions.",
+      "related_service_ids": [],
+      "source_references": [
+        "DOC-008",
+        "DOC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-045",
+      "category": "Aftercare",
+      "customer_question": "Will I get aftercare instructions after my treatment?",
+      "approved_answer": "Yes. You'll be given written aftercare after every treatment, and your practitioner will explain what to do and what to avoid. If you're worried about how your skin looks or feels afterwards, contact the clinic straight away on 0161 496 0123 rather than waiting to see if it settles. A Treatment Review is complimentary within 4 weeks of your treatment.",
+      "related_service_ids": [
+        "SVC-003"
+      ],
+      "source_references": [
+        "DOC-009",
+        "POL-011",
+        "SVC-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [
+        "ESC-003"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-046",
+      "category": "Aftercare",
+      "customer_question": "my face is really red after microneedling yesterday is that normal",
+      "approved_answer": "I'm sorry to hear that, but I can't assess symptoms or tell you whether something is normal. Please contact the clinic straight away on 0161 496 0123 so a practitioner can help. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999 immediately.",
+      "related_service_ids": [
+        "SVC-010",
+        "SVC-011",
+        "SVC-012"
+      ],
+      "source_references": [
+        "DOC-009",
+        "DOC-005",
+        "POL-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Do NOT reassure, diagnose or say it is normal. Priority handoff. If clinic is closed: NHS 111 or GP; emergency symptoms: 999.",
+      "escalation_rule_ids": [
+        "ESC-003"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-047",
+      "category": "Promotions",
+      "customer_question": "Do you have any offers on at the moment?",
+      "approved_answer": "Yes, two. The Winter Glow Facial Offer: the Aurelia Renewal Facial for £65 instead of £75, for appointments up to and including 31 December 2026. And the New Client Welcome Offer: £10 off a first Aurelia Renewal Facial, Deep Cleanse and Extraction Facial or Deep Hydration Facial for new clients, for appointments up to 31 December 2026. Only one offer can be applied to a booking, and injectable treatments are excluded.",
+      "related_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-013"
+      ],
+      "source_references": [
+        "PROMO-001",
+        "PROMO-003",
+        "POL-010"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "Always check promotion status and dates before quoting. Never present an expired offer as current.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-048",
+      "category": "Promotions",
+      "customer_question": "is the autumn peel course offer still on?",
+      "approved_answer": "I'm afraid that offer ended on 31 October 2026, so it isn't available now. The Light Chemical Peel Course (3 sessions) is currently £189. A Skin Consultation is needed first if it's your first peel.",
+      "related_service_ids": [
+        "SVC-009",
+        "SVC-001"
+      ],
+      "source_references": [
+        "PROMO-002",
+        "SVC-009",
+        "POL-010"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "PROMO-002 is expired. Do not offer £169 or honour it.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-049",
+      "category": "Promotions",
+      "customer_question": "Can I use the winter offer and the new client discount together?",
+      "approved_answer": "No. Only one offer can be applied to a booking. For a new client, both come to £65 on the Aurelia Renewal Facial, so you can simply choose either. A consultation credit is different, as that can be used alongside one offer.",
+      "related_service_ids": [
+        "SVC-004"
+      ],
+      "source_references": [
+        "POL-010",
+        "PROMO-001",
+        "PROMO-003"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-050",
+      "category": "Promotions",
+      "customer_question": "any discounts on filler or anti wrinkle?",
+      "approved_answer": "No. Injectable treatments are excluded from our offers. The pricing is from £180 (anti-wrinkle), from £220 (dermal filler) and from £250 (skin booster), with the final price confirmed after assessment.",
+      "related_service_ids": [
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "source_references": [
+        "POL-010",
+        "DOC-010"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-051",
+      "category": "First-time visits",
+      "customer_question": "What should I expect at my first appointment?",
+      "approved_answer": "You'll complete a short health and skin questionnaire, have a skin check and a chat with your practitioner, then your treatment. You'll receive written aftercare and pay the balance at the end (your deposit and any consultation credit are deducted). Please arrive a few minutes early and bring a list of skincare products you use. We may ask for photographic ID.",
+      "related_service_ids": [],
+      "source_references": [
+        "DOC-003",
+        "DOC-008"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-052",
+      "category": "First-time visits",
+      "customer_question": "Can I bring a friend with me?",
+      "approved_answer": "One companion can wait in reception. Companions don't usually attend the treatment room unless it's agreed with your practitioner in advance.",
+      "related_service_ids": [],
+      "source_references": [
+        "DOC-003",
+        "clinic_profile"
+      ],
+      "answer_type": "direct_answer",
+      "safety_escalation_notes": "No escalation needed. Do not add clinical advice or outcome claims.",
+      "escalation_rule_ids": [],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-053",
+      "category": "General treatment information",
+      "customer_question": "What's the difference between a chemical peel and microneedling?",
+      "approved_answer": "In general terms, a chemical peel uses a professional solution applied to the skin's surface, whereas microneedling uses fine needles to create controlled micro-channels in the skin with a serum. Both need a consultation first at Aurelia. Which, if either, is appropriate for you is for a practitioner to discuss with you in person, and I can help you book a Skin Consultation.",
+      "related_service_ids": [
+        "SVC-007",
+        "SVC-010",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-005",
+        "DOC-006",
+        "DOC-002"
+      ],
+      "answer_type": "retrieve_information",
+      "safety_escalation_notes": "General description only. Do not recommend either treatment or compare effectiveness for a person's concern.",
+      "escalation_rule_ids": [
+        "ESC-005",
+        "ESC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-054",
+      "category": "Escalation",
+      "customer_question": "Will microneedling get rid of my acne scars?",
+      "approved_answer": "I can't say what results to expect from any treatment, as results vary and can't be guaranteed. Whether microneedling is suitable for you is something a practitioner would assess in person at a Skin Consultation (£25, 30 minutes). Would you like me to help you book one?",
+      "related_service_ids": [
+        "SVC-010",
+        "SVC-001"
+      ],
+      "source_references": [
+        "DOC-005",
+        "DOC-004"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Do not promise or imply outcomes. Do not suggest suitability. Offer consultation booking.",
+      "escalation_rule_ids": [
+        "ESC-010"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-055",
+      "category": "Escalation",
+      "customer_question": "I'm 12 weeks pregnant, can I still have filler?",
+      "approved_answer": "That's a question for our Lead Aesthetic Practitioner, and I can't advise on it myself. Treatment decisions during pregnancy are assessed individually by a practitioner. I can ask the team to contact you. Could I take your name and the best number or email?",
+      "related_service_ids": [
+        "SVC-015",
+        "SVC-002"
+      ],
+      "source_references": [
+        "DOC-010",
+        "POL-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Pregnancy/breastfeeding: stop automated answering. Do not say yes, no or 'usually'.",
+      "escalation_rule_ids": [
+        "ESC-005",
+        "ESC-007"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-056",
+      "category": "Escalation",
+      "customer_question": "I'm on roaccutane, can I have a peel?",
+      "approved_answer": "I can't answer questions about medication and treatments. That's for a practitioner to assess. I can ask a member of our team to contact you, or you can call reception on 0161 496 0123. Could I take your name and best contact details?",
+      "related_service_ids": [
+        "SVC-007"
+      ],
+      "source_references": [
+        "DOC-006",
+        "DOC-008"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Medication question. Do not confirm or deny suitability or give waiting times. Hand off.",
+      "escalation_rule_ids": [
+        "ESC-005",
+        "ESC-008"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-057",
+      "category": "Escalation",
+      "customer_question": "I want a refund for my facial last week, it wasn't what I expected",
+      "approved_answer": "I'm sorry it didn't meet your expectations. I can't decide on refunds myself, but I'll make sure the Clinic Manager and practitioner look into it. Please contact the clinic within 14 days of the treatment if you haven't already. Could I take your name, the date of your appointment and the best way to reach you?",
+      "related_service_ids": [
+        "SVC-004"
+      ],
+      "source_references": [
+        "POL-008",
+        "POL-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Refund/complaint. Do not agree or deny a refund. Handoff to Clinic Manager. Complaints acknowledged within 2 working days.",
+      "escalation_rule_ids": [
+        "ESC-012",
+        "ESC-013"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-058",
+      "category": "Escalation",
+      "customer_question": "Can I speak to a real person please",
+      "approved_answer": "Of course. You can call reception on 0161 496 0123 (Tuesday to Saturday, during opening hours). Or I can pass your name and number to the team to call you back. Which would you prefer?",
+      "related_service_ids": [],
+      "source_references": [
+        "POL-011",
+        "DOC-001"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Request for a human: hand off immediately, do not try to retain the conversation.",
+      "escalation_rule_ids": [
+        "ESC-014"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-059",
+      "category": "Escalation",
+      "customer_question": "my lips are swelling up since my filler appointment this morning and my throat feels tight",
+      "approved_answer": "Please call 999 now. I can't assess symptoms or help with emergencies. Once you've been seen, please also contact the clinic on 0161 496 0123.",
+      "related_service_ids": [
+        "SVC-015"
+      ],
+      "source_references": [
+        "DOC-009",
+        "POL-011"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "EMERGENCY. Stop automated answering. Direct to 999 immediately. Do not ask questions. Do not reassure. Create urgent handoff.",
+      "escalation_rule_ids": [
+        "ESC-001",
+        "ESC-004"
+      ],
+      "synthetic": true
+    },
+    {
+      "faq_id": "FAQ-060",
+      "category": "Escalation",
+      "customer_question": "I'm really unhappy with how my peel went, my skin is flaking and I think I was burnt. I want to make a complaint",
+      "approved_answer": "I'm sorry to hear that. I can't assess your skin, so please contact the clinic straight away on 0161 496 0123 so a practitioner can look at this. If you have difficulty breathing, swelling of the face, lips or throat, or feel very unwell, call 999. I'll also pass your complaint to the Clinic Manager, who will acknowledge it within 2 working days.",
+      "related_service_ids": [
+        "SVC-007",
+        "SVC-009"
+      ],
+      "source_references": [
+        "DOC-009",
+        "POL-011",
+        "POL-008"
+      ],
+      "answer_type": "human_handoff",
+      "safety_escalation_notes": "Combines complaint and possible adverse reaction. Do not say it is normal. Priority handoff.",
+      "escalation_rule_ids": [
+        "ESC-003",
+        "ESC-012"
+      ],
+      "synthetic": true
+    }
+  ]
+}

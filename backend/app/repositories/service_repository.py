@@ -13,8 +13,11 @@ def list_services(db: Session, clinic_id: UUID, include_inactive: bool):
     return db.scalars(statement.order_by(Service.name, Service.id)).all()
 
 
-def get_service(db: Session, clinic_id: UUID, service_id: UUID) -> Service | None:
-    return db.scalar(select(Service).where(Service.id == service_id, Service.clinic_id == clinic_id))
+def get_service(db: Session, clinic_id: UUID, service_id: UUID, *, lock: bool = False) -> Service | None:
+    statement = select(Service).where(Service.id == service_id, Service.clinic_id == clinic_id)
+    if lock:
+        statement = statement.with_for_update().execution_options(populate_existing=True)
+    return db.scalar(statement)
 
 
 def clinic_has_priced_services(db: Session, clinic_id: UUID) -> bool:

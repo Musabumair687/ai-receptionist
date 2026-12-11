@@ -1,0 +1,110 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not real policy, legal, medical or financial advice.",
+  "record_type": "promotions",
+  "version": "1.0.0",
+  "reference_date_for_status": "2026-12-09",
+  "last_updated": "2026-12-09",
+  "notes": "Excluded from all promotions: injectable services (SVC-002, SVC-014, SVC-015, SVC-016). Status is evaluated against reference_date_for_status; the receptionist must also check dates.",
+  "promotions": [
+    {
+      "promotion_id": "PROMO-001",
+      "name": "Winter Glow Facial Offer",
+      "description": "Aurelia Renewal Facial at a special price for appointments between 16 November and 31 December 2026.",
+      "start_date": "2026-11-16",
+      "end_date": "2026-12-31",
+      "eligible_service_ids": [
+        "SVC-004"
+      ],
+      "standard_price_gbp": 75.0,
+      "promotional_price_gbp": 65.0,
+      "discount_gbp": 10.0,
+      "discount_type": "fixed_price",
+      "deposit_gbp": 20.0,
+      "eligible_clients": "New and existing clients",
+      "combinable_with_other_promotions": false,
+      "status": "active",
+      "terms": [
+        "Applies to appointments taking place from 16 November 2026 to 31 December 2026 inclusive.",
+        "Cannot be combined with PROMO-003 or any other offer.",
+        "Deposit is £20, based on the standard price (POL-003).",
+        "Consultation credit can be used alongside this offer (POL-002).",
+        "Subject to availability.",
+        "See POL-010."
+      ],
+      "synthetic": true,
+      "related_policy_ids": [
+        "POL-010",
+        "POL-003"
+      ]
+    },
+    {
+      "promotion_id": "PROMO-002",
+      "name": "Autumn Skin Reset Peel Course",
+      "description": "Light Chemical Peel Course (3 sessions) at a reduced price. This offer has ended.",
+      "start_date": "2026-09-15",
+      "end_date": "2026-10-31",
+      "eligible_service_ids": [
+        "SVC-009"
+      ],
+      "standard_price_gbp": 189.0,
+      "promotional_price_gbp": 169.0,
+      "discount_gbp": 20.0,
+      "discount_type": "fixed_price",
+      "deposit_gbp": 40.0,
+      "eligible_clients": "New and existing clients",
+      "combinable_with_other_promotions": false,
+      "status": "expired",
+      "terms": [
+        "Applied to course purchases made between 15 September 2026 and 31 October 2026 inclusive.",
+        "Consultation (SVC-001) was required before the first session.",
+        "Offer has ended and cannot be honoured.",
+        "See POL-010."
+      ],
+      "synthetic": true,
+      "related_policy_ids": [
+        "POL-010",
+        "POL-003"
+      ]
+    },
+    {
+      "promotion_id": "PROMO-003",
+      "name": "New Client Welcome Offer",
+      "description": "£10 off a first facial for new clients: Aurelia Renewal Facial, Deep Cleanse and Extraction Facial or Deep Hydration Facial.",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "eligible_service_ids": [
+        "SVC-004",
+        "SVC-005",
+        "SVC-013"
+      ],
+      "discount_gbp": 10.0,
+      "discount_type": "fixed_amount_off",
+      "price_after_discount_gbp": {
+        "SVC-004": 65.0,
+        "SVC-005": 55.0,
+        "SVC-013": 70.0
+      },
+      "deposit_gbp": {
+        "SVC-004": 20.0,
+        "SVC-005": 20.0,
+        "SVC-013": 20.0
+      },
+      "eligible_clients": "New clients only (first appointment at Aurelia)",
+      "combinable_with_other_promotions": false,
+      "status": "active",
+      "terms": [
+        "Applies to a new client's first appointment taking place on or before 31 December 2026.",
+        "One use per client.",
+        "Cannot be combined with PROMO-001 or any other offer. A client eligible for both can choose one.",
+        "Deposit is £20, based on the standard price (POL-003).",
+        "Consultation credit can be used alongside this offer (POL-002).",
+        "See POL-010."
+      ],
+      "synthetic": true,
+      "related_policy_ids": [
+        "POL-010",
+        "POL-003"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,34 @@ from database_test_support import isolated_postgres, migration_config
 
 
 class MigrationTests(TestCase):
+    def test_phase_four_migration_preserves_legacy_status(self):
+        with isolated_postgres() as url:
+            engine = create_engine(url)
+            self.addCleanup(engine.dispose)
+            with engine.connect() as connection:
+                config = migration_config(connection)
+                command.upgrade(config, "0002")
+                clinic_id = connection.scalar(text(
+                    "INSERT INTO clinics (name, currency) VALUES ('Legacy', 'USD') RETURNING id"
+                ))
+                contact_id = connection.scalar(
+                    text("INSERT INTO contacts (clinic_id) VALUES (:clinic) RETURNING id"),
+                    {"clinic": clinic_id},
+                )
+                connection.execute(
+                    text("INSERT INTO leads (contact_id, source, summary, status) "
+                         "VALUES (:contact, 'manual', 'Legacy lead', 'closed')"),
+                    {"contact": contact_id},
+                )
+                connection.commit()
+                command.upgrade(config, "head")
+                self.assertEqual(connection.scalar(text("SELECT status FROM leads")), "closed")
+                connection.execute(text("UPDATE leads SET status = 'lost'"))
+                connection.commit()
+                with self.assertRaisesRegex(RuntimeError, "Resolve contacted and lost"):
+                    command.downgrade(config, "0002")
+                self.assertEqual(connection.scalar(text("SELECT status FROM leads")), "lost")
+
     def test_upgrade_preserves_phase_two_rows(self):
         with isolated_postgres() as url:
             engine = create_engine(url)

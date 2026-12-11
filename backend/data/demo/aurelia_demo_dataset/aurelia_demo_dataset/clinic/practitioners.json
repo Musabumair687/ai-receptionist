@@ -1,0 +1,132 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. Aurelia Skin & Aesthetics Studio is entirely fictional. Not a real clinic, practitioner or medical guidance.",
+  "record_type": "practitioners",
+  "version": "1.0.0",
+  "last_updated": "2026-12-09",
+  "practitioners": [
+    {
+      "practitioner_id": "PRAC-001",
+      "display_name": "Elena Marsh",
+      "role": "Lead Aesthetic Practitioner and Clinic Owner",
+      "clinical_role_category": "Independent Prescriber Nurse (fictional)",
+      "approver_role": "Lead Aesthetic Practitioner",
+      "can_assess_suitability": true,
+      "qualifications": "Fictional: RGN, Independent Prescriber qualification, 12 years in aesthetic practice. Placeholder only; no real registration number.",
+      "bio": "Elena founded Aurelia in 2019 after a clinical career in nursing. She leads consultations for injectable treatments and oversees clinical standards and approved information documents.",
+      "services_performed": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-007",
+        "SVC-008",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016"
+      ],
+      "working_days": [
+        "Tuesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "languages": [
+        "English"
+      ],
+      "handoff_contact": false,
+      "synthetic": true
+    },
+    {
+      "practitioner_id": "PRAC-002",
+      "display_name": "Daniel Okafor",
+      "role": "Senior Skin Therapist",
+      "clinical_role_category": "Skin therapist (fictional)",
+      "approver_role": null,
+      "can_assess_suitability": false,
+      "qualifications": "Fictional: Level 4 advanced skin therapy diploma (placeholder), 9 years' experience.",
+      "bio": "Daniel specialises in peels, microneedling and results-focused facials. He conducts skin consultations and works with Elena on treatment planning.",
+      "services_performed": [
+        "SVC-001",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-007",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-017"
+      ],
+      "working_days": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "languages": [
+        "English",
+        "Igbo"
+      ],
+      "handoff_contact": false,
+      "synthetic": true
+    },
+    {
+      "practitioner_id": "PRAC-003",
+      "display_name": "Priya Nair",
+      "role": "Aesthetic Therapist",
+      "clinical_role_category": "Aesthetic therapist (fictional)",
+      "approver_role": null,
+      "can_assess_suitability": false,
+      "qualifications": "Fictional: Level 3 beauty therapy and advanced facial qualifications (placeholder), 5 years' experience.",
+      "bio": "Priya delivers facials, hydration treatments and LED therapy, and is known for calm, unhurried appointments.",
+      "services_performed": [
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-013",
+        "SVC-017",
+        "SVC-018"
+      ],
+      "working_days": [
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "handoff_contact": false,
+      "synthetic": true
+    },
+    {
+      "practitioner_id": "PRAC-004",
+      "display_name": "Sophie Whitaker",
+      "role": "Clinic Manager and Receptionist",
+      "clinical_role_category": "Non-clinical",
+      "approver_role": "Clinic Manager",
+      "can_assess_suitability": false,
+      "qualifications": "Fictional: Business administration background. Non-clinical role.",
+      "bio": "Sophie manages bookings, client communication and clinic operations. She is the first human contact for handoffs from the AI receptionist.",
+      "services_performed": [],
+      "working_days": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "languages": [
+        "English",
+        "Polish"
+      ],
+      "handoff_contact": true,
+      "synthetic": true
+    }
+  ]
+}
