@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None
     auth_signing_key: SecretStr | None = None
     auth_browser_origin: str = "http://localhost:3000"
+    gemini_api_key: SecretStr | None = None
 
     @model_validator(mode="after")
     def validate_auth_settings(self):

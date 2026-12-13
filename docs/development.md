@@ -44,6 +44,33 @@ The frontend uses the official Next.js App Router, TypeScript, and Tailwind star
 
 ## Checks
 
+### Phase 5 demo embedding setup
+
+The default source root is `backend/app/data/demo/aurelia_demo_dataset/aurelia_demo_dataset/`. From `backend/`, install the optional index dependency and use a consistent clinic UUID for both commands. Set a valid `GEMINI_API_KEY` in the ignored local backend environment file.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-knowledge.txt
+.\.venv\Scripts\python.exe -m app.knowledge --build --clinic-id <clinic-uuid>
+.\.venv\Scripts\python.exe -m app.knowledge --search "How do I pay?" --clinic-id <clinic-uuid>
+```
+
+Add a document by adding its Markdown and a matching record in `knowledge_documents/document_manifest.json`, including its version, content and checksum. To remove a document from search, remove its manifest record. Run the same build command after either change. For a separate trusted corpus, pass the same `--corpus` path to both commands.
+
+For the fictional Aurelia installation, opt in with `--synthetic-demo` on build, search and status commands. This mode is reserved for the demo clinic UUID and requires every manifest document to be marked synthetic. It indexes approved demo documents while preserving practitioner-review flags and references. The content is fictional and has no clinical verification.
+
+```powershell
+$clinicId = '550e8400-e29b-41d4-a716-446655440000'
+.\.venv\Scripts\python.exe -m app.knowledge --build --synthetic-demo --clinic-id $clinicId
+.\.venv\Scripts\python.exe -m app.knowledge --search "How do I pay?" --synthetic-demo --clinic-id $clinicId
+.\.venv\Scripts\python.exe -m app.knowledge --status --synthetic-demo --clinic-id $clinicId
+```
+
+Generations live in `backend/.knowledge/<clinic-uuid>/generations/` by default and under `synthetic-demo/generations/` within that clinic directory for the opt-in corpus. Each generation contains `bm25.json`, `bm25.pkl`, Chroma, and a citation manifest. The build switches the active pointer after checking that Chroma and both BM25 artifacts contain the same chunk IDs. Search refuses a stale generation when the source corpus changes. Prior generations and embeddings remain on local disk. A source removal changes search results, while historical artifacts require separate retention cleanup.
+
+From `backend/`, run `python -m app.knowledge` to preview eligible demo chunks locally. To warm the cache, set a replacement `GEMINI_API_KEY` in the ignored `backend/.env`, then run `python -m app.knowledge --warm --clinic-id <clinic-uuid> --timeout 30 --batch-size 8`. Use the backend virtual environment. The warm command sends only the prepared synthetic document text to Gemini.
+
+Run the same command after an interruption. Each completed batch is committed to the installation's ignored `.knowledge/` directory. The cache matches model, dimensions, task, and text. Unchanged inputs reuse completed vectors, while changed or added inputs request new vectors. A provider timeout can leave the last in-flight batch unconfirmed, in which case the next run requests that batch again. Cache warming does not publish a searchable index.
+
 - From `backend/`, run `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`.
 - From `frontend/`, run `npm.cmd run build`.
 - From the repository root, run `docker compose config --quiet`.
