@@ -75,6 +75,14 @@ Run the same command after an interruption. Each completed batch is committed to
 - From `frontend/`, run `npm.cmd run build`.
 - From the repository root, run `docker compose config --quiet`.
 
+## Phase 6 receptionist API
+
+Use an authenticated staff session to call `POST /api/v1/conversations/{conversation_id}/messages/receptionist`. Send `conversation_id`, a caller-generated UUID in `request_id`, and `message`. Reuse the request ID when retrying the same message in the same conversation. A concurrent change returns HTTP 409 so the caller can retry against the updated transcript. The reply includes the detected intent, source citations when applicable, and a `requires_human` flag.
+
+Set `RECEPTIONIST_PROVIDER` and `RECEPTIONIST_MODEL` with an enabled Gemini or Groq model. For example, use `gemini` and `gemini-3.1-flash-lite`. Keep credentials in the ignored environment file. Knowledge retrieval uses the existing Gemini embedding key and clinic-scoped strict Phase 5 index. For Compose, supply settings through the root environment and place the already-built clinic index in `backend/.knowledge/`. The backend needs write access to the mount because Chroma opens its local SQLite database in write mode.
+
+Greeting, supported structured facts, and safety routes can respond without a text model. Policy and preparation responses use an exact excerpt from eligible knowledge. Sensitive, unknown, and unavailable answers raise the handoff flag. The existing PostgreSQL transcript holds conversation history and request receipts.
+
 ## Database migrations and tests
 
 Provision a PostgreSQL database for the installation, then set `DATABASE_URL` in `backend/.env` using the Psycopg dialect shown in `backend/.env.example`. Apply migrations explicitly from `backend/`.

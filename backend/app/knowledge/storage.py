@@ -66,6 +66,9 @@ class KnowledgeStorage:
             return False
         return _read(self._current() / "manifest.json")["fingerprint"] == fingerprint
 
+    def active_fingerprint(self) -> str:
+        return _read(self._current() / "manifest.json")["fingerprint"]
+
     def publish(
         self, chunks: list[Chunk], vectors: list[list[float]], *, model: str, dimensions: int
     ) -> None:

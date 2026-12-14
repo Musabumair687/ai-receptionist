@@ -10,3 +10,4 @@ PyJWT==2.15.1
 email-validator==2.4.0
 pycountry==26.2.16
 tzdata==2026.6
+langgraph==1.0.10

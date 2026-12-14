@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +21,11 @@ class Settings(BaseSettings):
     auth_signing_key: SecretStr | None = None
     auth_browser_origin: str = "http://localhost:3000"
     gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
+    receptionist_provider: Literal["gemini", "groq"] = "gemini"
+    receptionist_model: str = Field(default="", pattern=r"^[\w./-]*$")
+    receptionist_timeout: float = Field(default=5, gt=0, le=30)
+    receptionist_attempts: int = Field(default=2, ge=1, le=3)
 
     @model_validator(mode="after")
     def validate_auth_settings(self):
