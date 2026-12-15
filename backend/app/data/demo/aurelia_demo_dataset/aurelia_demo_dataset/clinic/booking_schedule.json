@@ -1,0 +1,29 @@
+{
+  "_notice": "Fictional scheduling fixture for local testing. These are invented working hours and do not represent any real personnel or clinic.",
+  "timezone": "Europe/London",
+  "clinic_hours": {
+    "monday": [{"opens_at": "09:00", "closes_at": "17:00"}],
+    "tuesday": [{"opens_at": "09:00", "closes_at": "17:00"}],
+    "wednesday": [{"opens_at": "09:00", "closes_at": "17:00"}],
+    "thursday": [{"opens_at": "09:00", "closes_at": "17:00"}],
+    "friday": [{"opens_at": "09:00", "closes_at": "17:00"}],
+    "saturday": [{"opens_at": "10:00", "closes_at": "14:00"}]
+  },
+  "practitioner_hours": {
+    "PRAC-001": {
+      "monday": [{"opens_at": "09:00", "closes_at": "12:00"}, {"opens_at": "13:00", "closes_at": "17:00"}],
+      "wednesday": [{"opens_at": "09:00", "closes_at": "12:00"}, {"opens_at": "13:00", "closes_at": "17:00"}],
+      "friday": [{"opens_at": "09:00", "closes_at": "15:00"}]
+    },
+    "PRAC-002": {
+      "tuesday": [{"opens_at": "09:00", "closes_at": "12:00"}, {"opens_at": "13:00", "closes_at": "17:00"}],
+      "thursday": [{"opens_at": "09:00", "closes_at": "12:00"}, {"opens_at": "13:00", "closes_at": "17:00"}],
+      "saturday": [{"opens_at": "10:00", "closes_at": "14:00"}]
+    },
+    "PRAC-003": {
+      "monday": [{"opens_at": "10:00", "closes_at": "15:00"}],
+      "thursday": [{"opens_at": "10:00", "closes_at": "15:00"}],
+      "saturday": [{"opens_at": "10:00", "closes_at": "14:00"}]
+    }
+  }
+}

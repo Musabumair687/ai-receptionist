@@ -83,6 +83,63 @@ Set `RECEPTIONIST_PROVIDER` and `RECEPTIONIST_MODEL` with an enabled Gemini or G
 
 Greeting, supported structured facts, and safety routes can respond without a text model. Policy and preparation responses use an exact excerpt from eligible knowledge. Sensitive, unknown, and unavailable answers raise the handoff flag. The existing PostgreSQL transcript holds conversation history and request receipts.
 
+## Phase 7 website chat
+
+The widget is available on the frontend home page. Use `http://localhost:3000` during local testing and match it in `AUTH_BROWSER_ORIGIN`. The Next.js rewrite serves widget requests under that same origin. The public cookie is path-scoped, HttpOnly, SameSite Strict, and Secure on HTTPS. Sessions expire after seven days. The backend resolves its singleton clinic and accepts neither a clinic ID nor a conversation ID from the browser. The chat limit is enforced per process, including IP and session budgets.
+
+If development PostgreSQL is already configured, use that database. For a fresh local session, run Docker Desktop and create a separate database from the repository root. Keep this PowerShell terminal open so the API and owner setup share its environment.
+
+```powershell
+$pgName = "receptionist-widget-" + [guid]::NewGuid().ToString("N").Substring(0, 8)
+$pgPassword = [guid]::NewGuid().ToString("N")
+docker run --detach --name $pgName -e "POSTGRES_PASSWORD=$pgPassword" -e POSTGRES_DB=receptionist_dev -p 127.0.0.1::5432 postgres:17
+if ($LASTEXITCODE -ne 0) { throw "PostgreSQL container did not start." }
+$pgPort = (docker port $pgName 5432/tcp).Split(":")[-1]
+$env:DATABASE_URL = "postgresql+psycopg://postgres:${pgPassword}@127.0.0.1:${pgPort}/receptionist_dev"
+$env:AUTH_SIGNING_KEY = [guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+docker exec $pgName pg_isready -h 127.0.0.1 -U postgres -d receptionist_dev
+```
+
+Wait for `pg_isready` to report that it is accepting connections. For an empty database, run Alembic and then provision the clinic before starting Uvicorn:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m app.bootstrap_owner --email owner@example.com --display-name "Clinic Owner" --clinic-name "Demo Clinic" --timezone Asia/Karachi --currency GBP
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+In a PowerShell terminal from the repository root, apply the migration and start the API using the configured development PostgreSQL database in `backend/.env`:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+In a second PowerShell terminal from the repository root:
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+Open the site and click **Chat with us**. Try “Hi”, “I’m interested in Lip Filler”, and “Pricing”. Create a service called Lip Filler in the staff dashboard first to test the exact price. Refresh and reopen chat to check history. Try a private window for a separate visitor and **End chat** to revoke the first session. “Can I speak to someone?” exercises the handoff decision. “Can I book tomorrow?” exercises booking intent without making a reservation. Knowledge answers require the strict Phase 5 index for that clinic and a configured text model.
+
+The clinic name comes from the database. Optional `WIDGET_ASSISTANT_NAME`, `WIDGET_WELCOME`, `WIDGET_COLOR`, `WIDGET_POSITION`, and `WIDGET_LOGO_PATH` settings control presentation. Put a logo asset in `frontend/public/` and use its same-origin path. The normalized channel adapter accepts website and simulated WhatsApp and Instagram messages for development. Only the website route accepts live traffic.
+
+With a disposable database URL exported as `TEST_DATABASE_URL`, run the backend regression suite from `backend/` using `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`. From `frontend/`, run `npm.cmd run build`. For the mobile widget regression, set `$env:PLAYWRIGHT_CHANNEL = "chrome"` if Chrome is installed, or run `npx.cmd playwright install chromium`. Then run `npx.cmd playwright test`.
+
+## Phase 8 booking
+
+Apply Alembic revision `0005` via `alembic upgrade head` before opening the widget. For the opted-in Aurelia demo only, run `.\.venv\Scripts\python.exe -m app.seed_demo_booking` from `backend/` with the same local database URL you use for Uvicorn. This adds synthetic working hours and existing Aurelia service assignments. It preserves existing clinic hours, rules, and practitioner records. Production clinics supply their own schedule and booking policy.
+
+Staff can use `/docs` on the local backend to see the authenticated practitioner, booking-rules, availability, and appointment operations. Configure clinic hours, practitioner shifts and breaks, service assignments, and booking rules before offering appointments. The website widget lists real slots under **Appointments** after a visitor opens a chat. A visitor can select a time and practitioner, provide a name and email, and confirm. The confirmation appears after PostgreSQL commits the booking. A visitor can also view, reschedule, or cancel eligible appointments from the same chat session.
+
+Slot links expire after five minutes and a booking request ID can be replayed without creating a second appointment. Availability is checked again under the clinic row lock. Existing bookings with no practitioner assignment block overlapping time conservatively. The widget displays appointments in the clinic timezone and the database stores timezone-aware timestamps.
+
+Services marked as requiring a deposit go to clinic staff for deposit arrangements. This phase does not collect payments or send external confirmation emails. Closing or losing the visitor chat session removes self-service access to its appointments; clinic staff can still manage them.
+
 ## Database migrations and tests
 
 Provision a PostgreSQL database for the installation, then set `DATABASE_URL` in `backend/.env` using the Psycopg dialect shown in `backend/.env.example`. Apply migrations explicitly from `backend/`.

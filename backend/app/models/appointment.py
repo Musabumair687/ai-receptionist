@@ -19,6 +19,9 @@ class Appointment(Base):
     service_id: Mapped[UUID] = mapped_column(
         ForeignKey("services.id", ondelete="RESTRICT", onupdate="RESTRICT"), index=True
     )
+    practitioner_id: Mapped[UUID | None] = mapped_column(ForeignKey("practitioners.id", ondelete="RESTRICT"), index=True)
+    request_id: Mapped[UUID | None] = mapped_column(unique=True)
+    reserved_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(Text, server_default="scheduled")

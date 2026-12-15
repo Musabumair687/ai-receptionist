@@ -1,6 +1,8 @@
 import asyncio
 import json
-from datetime import datetime
+import re
+from datetime import date, datetime, timedelta
+from decimal import Decimal
 from uuid import NAMESPACE_URL, uuid5
 from zoneinfo import ZoneInfo
 
@@ -15,7 +17,9 @@ from app.knowledge.storage import KnowledgeStorage
 from app.models import Clinic, Message
 from app.repositories.service_repository import list_services
 from app.schemas.receptionist import ReceptionistResponse, TranscriptTurn
+from app.schemas.booking import AvailabilityQuery
 
+from . import booking_service
 from .contact_service import require_active_contact
 from .conversation_service import lock_conversation, require_conversation
 from .receptionist_graph import ListedService, build_receptionist_graph
@@ -43,6 +47,14 @@ def _replay(db, request, incoming_id, assistant_id, receipt_id):
     return ReceptionistResponse.model_validate({**json.loads(receipt.content), "message": assistant.content})
 
 
+def _uses_aurelia_demo(settings, clinic_id):
+    return clinic_id == DEMO_CLINIC_ID or (
+        settings.app_env == "development"
+        and settings.auth_browser_origin in {"http://localhost:3000", "http://127.0.0.1:3000"}
+        and clinic_id == settings.receptionist_local_demo_clinic_id
+    )
+
+
 def _retrieve(settings, clinic_id, query):
     if not settings.gemini_api_key or len(query.encode("utf-8")) > 1800:
         return []
@@ -50,7 +62,8 @@ def _retrieve(settings, clinic_id, query):
         from chromadb.errors import ChromaError
     except ImportError:
         return []
-    store = KnowledgeStorage(BACKEND / ".knowledge", clinic_id)
+    index_clinic_id = DEMO_CLINIC_ID if _uses_aurelia_demo(settings, clinic_id) else clinic_id
+    store = KnowledgeStorage(BACKEND / ".knowledge", index_clinic_id)
 
     async def embed_and_search():
         async with httpx.AsyncClient(follow_redirects=False) as client:
@@ -60,7 +73,7 @@ def _retrieve(settings, clinic_id, query):
             )
             fingerprint = store.active_fingerprint()
             metadata = {}
-            if clinic_id == DEMO_CLINIC_ID:
+            if index_clinic_id == DEMO_CLINIC_ID:
                 chunks, _ = prepare_demo(CORPUS)
                 if fingerprint != store.fingerprint(chunks, provider.model, provider.dimensions):
                     return []
@@ -75,7 +88,7 @@ def _retrieve(settings, clinic_id, query):
                         clinically_sensitive=chunk.clinically_sensitive,
                         approval_status=chunk.approval_status,
                     )
-            return [hit for hit in hits if clinic_id == DEMO_CLINIC_ID or hit.get("synthetic") is False]
+            return [hit for hit in hits if index_clinic_id == DEMO_CLINIC_ID or hit.get("synthetic") is False]
 
     try:
         return asyncio.run(embed_and_search())
@@ -83,7 +96,57 @@ def _retrieve(settings, clinic_id, query):
         return []
 
 
-def respond(db, clinic_id, request, settings):
+def _booking_reply(db, clinic_id, settings, contact_id, timezone, catalog, question, history):
+    if re.search(r"^\s*(?:please\s+)?(?:cancel|reschedule)\s+my\b", question, re.I):
+        return "Open Appointments in this chat to select the booking you want to change."
+    local = datetime.now(ZoneInfo(timezone)).date()
+    match = re.search(r"\b(\d{4}-\d{2}-\d{2}|today|tomor+ow|(?:next )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b",
+                      question, re.I)
+    if not match:
+        return "Which day would you like? You can also use Appointments to choose a treatment and date."
+    value = match[1].lower()
+    if value in ("today", "tomorrow"):
+        day = local + timedelta(days=int(value == "tomorrow"))
+    elif value[0].isdigit():
+        try:
+            day = date.fromisoformat(value)
+        except ValueError:
+            return "Please enter a valid date in Appointments."
+    else:
+        weekdays = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+        target = weekdays.index(value.removeprefix("next "))
+        day = local + timedelta(days=(target - local.weekday()) % 7 or 7)
+    candidates = [question]
+    if re.fullmatch(r"\s*" + re.escape(match[1]) + r"[?.! ]*", question, re.I):
+        candidates.extend(turn.content for turn in reversed(history[-4:]) if turn.author_kind == "contact")
+    service_id = None
+    for text in candidates:
+        matches = [(name, key) for key, name in catalog if re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text, re.I)]
+        if len(matches) == 1:
+            service_id = matches[0][1]
+            break
+        if matches:
+            break
+    if service_id is None:
+        return "Which treatment would you like to book? You can select it in Appointments."
+    from fastapi import HTTPException
+
+    try:
+        slots = booking_service.availability(db, clinic_id, settings, AvailabilityQuery(service_id=service_id, day=day),
+                                             contact_id=contact_id)
+    except HTTPException as error:
+        if isinstance(error.detail, dict) and error.detail.get("code") == "deposit_required":
+            return "This treatment needs a deposit. The clinic team can help arrange your booking."
+        return "I couldn’t check that slot. Please try another treatment or contact the clinic."
+    finally:
+        db.rollback()
+    if not slots:
+        return "There are no available slots for that treatment on that date. Try another date in Appointments."
+    times = ", ".join(slot.starts_at.strftime("%H:%M") + " with " + slot.practitioner_name for slot in slots[:3])
+    return f"Available on {day.isoformat()} (clinic time): {times}. Open Appointments to choose and confirm a slot."
+
+
+def respond(db, clinic_id, request, settings, *, website_booking=False):
     conversation_id = request.conversation_id
     require_conversation(db, clinic_id, conversation_id)
     base = f"ai-receptionist/{clinic_id}/{conversation_id}/{request.request_id}"
@@ -101,12 +164,10 @@ def respond(db, clinic_id, request, settings):
     history = _history(db, conversation_id)
     latest = history[0].id if history else None
     transcript = tuple(TranscriptTurn(row.author_kind, row.content[:1500]) for row in reversed(history))
-    services = tuple(
-        ListedService(row.name, row.price_minor_units)
-        for row in list_services(db, clinic_id, include_inactive=False)
-    )
     clinic = db.get(Clinic, clinic_id)
     currency = clinic.currency
+    timezone = clinic.timezone
+    contact_id = contact.id
     facts = {}
     if clinic.phone_e164:
         facts[r"\b(phone|telephone)\b"] = f"The clinic’s phone number is {clinic.phone_e164}."
@@ -114,7 +175,31 @@ def respond(db, clinic_id, request, settings):
         facts[r"\b(address|location|where are you)\b"] = f"The clinic’s address is {clinic.address}."
     historical_promotions = ()
     active_promotions = ()
-    if clinic_id == DEMO_CLINIC_ID:
+    starting_prices = {}
+    if _uses_aurelia_demo(settings, clinic_id):
+        profile = json.loads((CORPUS / "clinic/clinic_profile.json").read_text(encoding="utf-8"))
+        practitioners = json.loads((CORPUS / "clinic/practitioners.json").read_text(encoding="utf-8"))
+        owner = next(
+            (entry["display_name"] for entry in practitioners["practitioners"]
+             if entry["practitioner_id"] == profile["owner_practitioner_id"]),
+            None,
+        )
+        if owner:
+            facts[r"\b(?:who.*\bowner|who owns|who.*\bfounded|clinic owner)\b"] = (
+                f"{owner} is the owner of Aurelia in this fictional demo."
+            )
+        lead = next((person["display_name"] for person in practitioners["practitioners"]
+                     if "lead aesthetic practitioner" in person["role"].casefold()), None)
+        if lead:
+            facts[r"\bwho\b.*\blead (?:aesthetic )?practitioner\b"] = (
+                f"{lead} is the lead aesthetic practitioner at Aurelia in this fictional demo."
+            )
+        if currency == "GBP":
+            catalog = json.loads((CORPUS / "services/services.json").read_text(encoding="utf-8"), parse_float=Decimal)
+            starting_prices = {
+                entry["name"]: int(entry["price_gbp"] * 100)
+                for entry in catalog["services"] if entry["price_type"] == "from"
+            }
         today = datetime.now(ZoneInfo(clinic.timezone)).date()
         historical_promotions = tuple(
             f"{item['name']} expired on {item['end_date']}."
@@ -126,6 +211,15 @@ def respond(db, clinic_id, request, settings):
             for item in promotion_records(CORPUS, as_of=today)
             if item.get("synthetic") is True
         )
+    catalog_rows = list_services(db, clinic_id, include_inactive=False)
+    catalog = tuple((row.id, row.name) for row in catalog_rows)
+    services = tuple(
+        ListedService(
+            row.name, row.price_minor_units if row.price_minor_units is not None else starting_prices.get(row.name),
+            starting_price=row.price_minor_units is None and row.name in starting_prices,
+        )
+        for row in catalog_rows
+    )
     db.rollback()
 
     with httpx.Client(follow_redirects=False) as client:
@@ -133,6 +227,9 @@ def respond(db, clinic_id, request, settings):
         graph = build_receptionist_graph(
             services, currency, model.choose, lambda q: _retrieve(settings, clinic_id, q),
             facts, historical_promotions, active_promotions,
+            booking_help=(lambda question, history: _booking_reply(
+                db, clinic_id, settings, contact_id, timezone, catalog, question, history,
+            )) if website_booking else None,
         )
         result = graph.invoke({"clinic_id": clinic_id, "request": request, "history": transcript})["response"]
 

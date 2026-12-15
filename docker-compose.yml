@@ -15,6 +15,11 @@ services:
       RECEPTIONIST_MODEL: "${RECEPTIONIST_MODEL:-}"
       RECEPTIONIST_TIMEOUT: "${RECEPTIONIST_TIMEOUT:-5}"
       RECEPTIONIST_ATTEMPTS: "${RECEPTIONIST_ATTEMPTS:-2}"
+      WIDGET_ASSISTANT_NAME: "${WIDGET_ASSISTANT_NAME:-Clinic receptionist}"
+      WIDGET_WELCOME: "${WIDGET_WELCOME:-Hi! How can I help you today?}"
+      WIDGET_COLOR: "${WIDGET_COLOR:-#0f766e}"
+      WIDGET_POSITION: "${WIDGET_POSITION:-right}"
+      WIDGET_LOGO_PATH: "${WIDGET_LOGO_PATH:-}"
     volumes:
       - ./backend/.knowledge:/app/.knowledge
     ports:

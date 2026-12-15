@@ -22,6 +22,8 @@ out/
 build/
 dist/
 *.tsbuildinfo
+frontend/playwright-report/
+frontend/test-results/
 
 # Logs & OS / editor clutter
 *.log

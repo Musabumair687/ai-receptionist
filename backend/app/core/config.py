@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Literal
+from uuid import UUID
 from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, model_validator
@@ -26,6 +27,12 @@ class Settings(BaseSettings):
     receptionist_model: str = Field(default="", pattern=r"^[\w./-]*$")
     receptionist_timeout: float = Field(default=5, gt=0, le=30)
     receptionist_attempts: int = Field(default=2, ge=1, le=3)
+    receptionist_local_demo_clinic_id: UUID | None = None
+    widget_assistant_name: str = Field(default="Clinic receptionist", min_length=1, max_length=80)
+    widget_welcome: str = Field(default="Hi! How can I help you today?", min_length=1, max_length=300)
+    widget_color: str = Field(default="#0f766e", pattern=r"^#[0-9A-Fa-f]{6}$")
+    widget_position: Literal["left", "right"] = "right"
+    widget_logo_path: str = Field(default="", pattern=r"^(?:/[A-Za-z0-9_][A-Za-z0-9_./-]*)?$")
 
     @model_validator(mode="after")
     def validate_auth_settings(self):

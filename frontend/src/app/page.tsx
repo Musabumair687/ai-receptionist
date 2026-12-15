@@ -1,4 +1,5 @@
 import { BackendStatus } from "@/components/backend-status";
+import { ChatWidget } from "@/components/chat-widget";
 import Link from "next/link";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
         </p>
       </header>
       <BackendStatus />
+      <ChatWidget />
       <Link href="/login" className="justify-self-start rounded-lg bg-teal-800 px-4 py-2 font-semibold text-white hover:bg-teal-950">Clinic sign in</Link>
     </main>
   );

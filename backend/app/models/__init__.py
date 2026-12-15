@@ -8,8 +8,10 @@ from .conversation import Conversation
 from .knowledge_source import KnowledgeSource
 from .lead import Lead
 from .message import Message
+from .practitioner import Practitioner, PractitionerService
 from .service import Service
 from .user import User
+from .widget_session import WidgetSession
 
 __all__ = [
     "Appointment",
@@ -21,6 +23,9 @@ __all__ = [
     "KnowledgeSource",
     "Lead",
     "Message",
+    "Practitioner",
+    "PractitionerService",
     "Service",
     "User",
+    "WidgetSession",
 ]

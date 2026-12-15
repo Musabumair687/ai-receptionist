@@ -12,6 +12,36 @@ from phase4_test_support import Phase4DatabaseCase
 
 
 class ReceptionistGraphTests(TestCase):
+    def test_catalog_aliases_and_misspelled_service(self):
+        graph = build_receptionist_graph(
+            (
+                ListedService("Skin Consultation", 2500),
+                ListedService("Aurelia Renewal Facial", 7500),
+                ListedService("Dermaplaning Facial", 5500),
+                ListedService("LED Light Therapy", 4000),
+                ListedService("LED Add-On", 2500),
+                ListedService("Dermal Filler Treatment", 22000, starting_price=True),
+            ), "GBP", lambda *_: {}, lambda _: [],
+        )
+
+        def answer(message, history=()):
+            request = ReceptionistRequest(conversation_id=uuid4(), request_id=uuid4(), message=message)
+            return graph.invoke({"clinic_id": uuid4(), "request": request, "history": history})["response"].message
+
+        self.assertIn("Skin Consultation", answer("I'm intrested in skin consulatation"))
+        facials = answer("Do you offer facials?")
+        self.assertIn("Aurelia Renewal Facial", facials)
+        self.assertNotIn("Dermal Filler", facials)
+        led = answer("How much is the LED facial?")
+        self.assertIn("GBP 40.00", led)
+        self.assertIn("GBP 25.00", led)
+        self.assertIn("starts at GBP 220.00", answer("How much do fillers start at"))
+        self.assertIn("GBP 55.00", answer("Dermaplaning Facial prizing?"))
+        offer = answer("Dermaplaning Facial")
+        self.assertIn("GBP 55.00", answer("yeah", (TranscriptTurn("assistant", offer),)))
+        self.assertNotIn("GBP", answer("yeah", (TranscriptTurn("assistant", "How can I help?"),)))
+        self.assertNotEqual(answer("hi"), answer("how are you"))
+
     def test_routes_grounding_memory_and_safety(self):
         paragraph = ("Please give at least 48 hours’ notice to cancel your appointment. "
                      "The clinic does not guarantee exceptions.")
@@ -34,6 +64,8 @@ class ReceptionistGraphTests(TestCase):
             return graph.invoke({"clinic_id": uuid4(), "request": request, "history": history})["response"]
 
         self.assertEqual(answer("Hi").intent, ReceptionistIntent.GREETING)
+        self.assertEqual(answer("What services do you offer?").intent, ReceptionistIntent.SERVICE)
+        self.assertIn("lists Lip Filler", answer("Could you offer lip filler?").message)
         self.assertIn("GBP 175.00", answer("What is the price of lip filler?").message)
         self.assertIn("GBP 175.00", answer("Pricing", (TranscriptTurn("contact", "Lip Filler"),)).message)
         different = answer("How much is an unknown treatment?", (TranscriptTurn("contact", "Lip Filler"),))
@@ -48,7 +80,9 @@ class ReceptionistGraphTests(TestCase):
         for query in ("Diagnose my rash", "I need a human", "Do you have an offer on fillers?", "Unknown", "I'm unhappy"):
             with self.subTest(query=query):
                 self.assertTrue(answer(query).requires_human)
-        self.assertIn("emergency", answer("I can't breathe").message)
+        for query in ("I can't breathe", "I cant breathe", "I cannot breathe", "I can’t breathe"):
+            with self.subTest(query=query):
+                self.assertIn("emergency", answer(query).message)
 
     def test_provider_retry_budget_and_json(self):
         for provider in ("gemini", "groq"):

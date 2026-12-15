@@ -26,3 +26,4 @@ class Clinic(Base):
     address: Mapped[str | None] = mapped_column(Text)
     business_hours: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
     ai_settings: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
+    booking_rules: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))

@@ -20,12 +20,15 @@ class ReceptionistIntent(StrEnum):
     UNKNOWN = "unknown"
 
 
-class ReceptionistRequest(BaseModel):
+class IncomingTurn(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    conversation_id: UUID
     request_id: UUID
     message: str = Field(min_length=1, max_length=4000, pattern=r"^[^\x00]*$")
+
+
+class ReceptionistRequest(IncomingTurn):
+    conversation_id: UUID
 
 
 class ReceptionistSource(BaseModel):

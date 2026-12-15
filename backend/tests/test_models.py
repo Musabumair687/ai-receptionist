@@ -21,7 +21,7 @@ class ModelRegistrationTests(TestCase):
         self.assertEqual(set(Base.metadata.tables), {
             "appointments", "clinics", "contacts", "conversations", "knowledge_sources",
             "leads", "messages", "services", "users",
-            "auth_sessions", "auth_refresh_tokens",
+            "auth_sessions", "auth_refresh_tokens", "widget_sessions", "practitioners", "practitioner_services",
         })
         self.assertTrue(all("tenant_id" not in table.c for table in Base.metadata.tables.values()))
 
